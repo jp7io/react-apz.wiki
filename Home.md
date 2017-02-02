@@ -1,3 +1,3 @@
 # React.js APZ
 
-* [Create a blank React App](/Create-React-App)
+* [Create a blank React App](/ultimagriever/react-apz/wiki/Create-React-App)
