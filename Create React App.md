@@ -20,3 +20,5 @@ npm start
 [http://localhost:3000](http://localhost:3000).
 
 Should the port 3000 be busy, you will be prompted to use a different port number.
+
+**Next step:** [Create a Contact Manager app](/ultimagriever/react-apz/wiki/Create-a-Contact-Manager-app)
