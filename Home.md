@@ -5,3 +5,4 @@
 1. [Setting Up the Application Store](/ultimagriever/react-apz/wiki/Setting-Up-the-Application-Store)
 1. [Set up our Contact List](/ultimagriever/react-apz/wiki/Set-up-our-Contact-List)
 1. [Set up our routes and Contact Form](/ultimagriever/react-apz/wiki/Set-up-our-routes-and-Contact-Form)
+1. [Deleting a Contact from the Contact List](/ultimagriever/react-apz/wiki/Deleting-a-Contact-from-the-Contact-List)
