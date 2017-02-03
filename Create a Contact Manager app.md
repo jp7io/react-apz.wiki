@@ -139,4 +139,4 @@ export default combineReducers({
 If we call the function returned by the `combineReducers` call we created, we would have the
 same object shown at the beginning of the guide.
 
-**Next step:** [Setting Up the Application Store](/ultimagriever/rails-apz/wiki/Setting-Up-the-Application-Store)
+**Next step:** [Setting Up the Application Store](/ultimagriever/react-apz/wiki/Setting-Up-the-Application-Store)
