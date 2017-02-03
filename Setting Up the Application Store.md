@@ -73,4 +73,4 @@ structure that we have defined at the beginning of the guide. That's because the
 by `combineReducers` returns an object like the one we supplied to it, and the values of the keys
 are the pieces of state returned by each of the reducers we have created separately.
 
-**Next step:** [Set up our Presentational Components](/ultimagriever/react-apz/wiki/Set-up-our-Presentational-Components)
+**Next step:** [Set up our Contact List](/ultimagriever/react-apz/wiki/Set-up-our-Contact-List)

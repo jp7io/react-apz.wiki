@@ -3,3 +3,4 @@
 1. [Create a blank React App](/ultimagriever/react-apz/wiki/Create-React-App)
 1. [Create a Contact Manager app](/ultimagriever/react-apz/wiki/Create-a-Contact-Manager-app)
 1. [Setting Up the Application Store](/ultimagriever/react-apz/wiki/Setting-Up-the-Application-Store)
+1. [Set up our Contact List](/ultimagriever/react-apz/wiki/Set-up-our-Contact-List)
