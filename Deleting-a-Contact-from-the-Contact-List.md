@@ -30,9 +30,9 @@ nano src/components/Button.js
 import React from 'react';
 
 const Button = props => (
-    <button className={`btn ${props.buttonType}`} onClick={props.onClick} title={props.children}>
-      {props.children}
-    </button>
+  <button className={`btn ${props.buttonType}`} onClick={props.onClick} title={props.children}>
+    {props.children}
+  </button>
 );
 
 export default Button;
@@ -52,14 +52,14 @@ nano src/containers/ContactList.js
 import Button from '../components/Button';
 ...
 <ul>
-    {
-      this.props.contactList.map(({ name, phone, email }, index) => (
-        <li>
-          {name} - {phone} - {email} - 
-          <Button buttonType="btn-danger" onClick={() => this.props.onClickDelete(index)}>Delete</Button>
-        </li>
-      ))
-    }
+  {
+    this.props.contactList.map(({ name, phone, email }, index) => (
+      <li>
+        {name} - {phone} - {email} - 
+        <Button buttonType="btn-danger" onClick={() => this.props.onClickDelete(index)}>Delete</Button>
+      </li>
+    ))
+  }
 </ul>
 ...
 ```
