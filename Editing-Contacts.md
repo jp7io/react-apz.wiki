@@ -31,20 +31,20 @@ export default class ContactForm extends Component {
   
   render() {
     return (
-        <div>
-          <fieldset className="form-group">
-            <label htmlFor="name">Name</label>
-            <input type="text" id="name" className="form-control" value={this.props.name} onChange={event => this.handleChange(event, 'name')} placeholder="e.g. John Doe"  />
-          </fieldset>
-          <fieldset className="form-group">
-            <label htmlFor="phone">Phone</label>
-            <input type="text" id="phone" className="form-control" value={this.props.phone} onChange={event => this.handleChange(event, 'phone')} placeholder="(111) 111-111"  />
-          </fieldset>
-          <fieldset className="form-group">
-            <label htmlFor="email">E-mail</label>
-            <input type="email" id="email" className="form-control" value={this.props.email} onChange={event => this.handleChange(event, 'email')} placeholder="john.doe@example.com"  />
-          </fieldset>
-        </div>
+      <div>
+        <fieldset className="form-group">
+          <label htmlFor="name">Name</label>
+          <input type="text" id="name" className="form-control" value={this.props.name} onChange={event => this.handleChange(event, 'name')} placeholder="e.g. John Doe"  />
+        </fieldset>
+        <fieldset className="form-group">
+          <label htmlFor="phone">Phone</label>
+          <input type="text" id="phone" className="form-control" value={this.props.phone} onChange={event => this.handleChange(event, 'phone')} placeholder="(111) 111-111"  />
+        </fieldset>
+        <fieldset className="form-group">
+          <label htmlFor="email">E-mail</label>
+          <input type="email" id="email" className="form-control" value={this.props.email} onChange={event => this.handleChange(event, 'email')} placeholder="john.doe@example.com"  />
+        </fieldset>
+      </div>
     );
   }
 }
@@ -63,12 +63,12 @@ import ContactForm from '../components/ContactForm';
   render() {
     console.log(this.props);
     return (
-        <form className="form-horizontal">
-          <ContactForm {...this.props} />
-          <fieldset className="form-group">
-            <Link to="/" className="btn btn-primary" onClick={() => this.handleSubmit()}>Submit</Link>
-          </fieldset>
-        </form>
+      <form className="form-horizontal">
+        <ContactForm {...this.props} />
+        <fieldset className="form-group">
+          <Link to="/" className="btn btn-primary" onClick={() => this.handleSubmit()}>Submit</Link>
+        </fieldset>
+      </form>
     );
   }
   
@@ -110,7 +110,7 @@ nano src/actions/index.js
 import uuid from 'uuid';
 ...
 export const contactAdd = contact => ({
-  type: 'contact_add',
+  type: 'CONTACT_ADD',
   contact: {
     id: uuid.v4(),
     ...contact
@@ -121,7 +121,7 @@ export const contactAdd = contact => ({
 
 ### Coming up with `ContactEdit`
 
-To implement the new update functionality, we need to create a new action, `contact_edit`
+To implement the new update functionality, we need to create a new action, `CONTACT_EDIT`
 with the updated contact as argument and wire it up on `contactsReducer`. Here's how we're
 going to make it.
 
@@ -132,7 +132,7 @@ nano src/actions/index.js
 ```javascript
 ...
 export const contactEdit = contact => ({
-  type: 'contact_edit',
+  type: 'CONTACT_EDIT',
   contact
 });
 ```
@@ -143,15 +143,15 @@ nano src/reducers/contactsReducer.js
 
 ```javascript
 ...
-    case 'contact_edit':
+    case 'CONTACT_EDIT':
       const index = state.contactList.findIndex(c => c.id === action.contact.id);
       return {
-          ...state,
-          contactList: [
-              ...state.contactList.slice(0, index),
-              action.contact,
-              ...state.contactList.slice(index + 1)
-          ]
+        ...state,
+        contactList: [
+          ...state.contactList.slice(0, index),
+          action.contact,
+          ...state.contactList.slice(index + 1)
+        ]
       };
 ...
 ```
@@ -199,12 +199,12 @@ class ContactEdit extends Component {
 
   render() {
     return (
-        <form className="form-horizontal">
-          <ContactForm {...this.props} />
-          <fieldset className="form-group">
-            <Link to="/" className="btn btn-primary" onClick={() => this.handleSubmit()}>Submit</Link>
-          </fieldset>
-        </form>
+      <form className="form-horizontal">
+        <ContactForm {...this.props} />
+        <fieldset className="form-group">
+          <Link to="/" className="btn btn-primary" onClick={() => this.handleSubmit()}>Submit</Link>
+        </fieldset>
+      </form>
     )
   }
 }
@@ -251,16 +251,16 @@ nano src/containers/ContactList.js
 ...
 {
   this.props.contactList.map(({ id, name, phone, email }, index) => (
-      <li key={index}>
-        {name} - {phone} - {email} - 
-        <Link to={`/edit/${id}`} className="btn btn-primary">Edit</Link> - 
-        <Button
-          buttonType="btn-danger"
-          onClick={() => this.props.onClickDelete(index)}
-        >
-          Delete
-        </Button>
-      </li>
+    <li key={index}>
+      {name} - {phone} - {email} - 
+      <Link to={`/edit/${id}`} className="btn btn-primary">Edit</Link> - 
+      <Button
+        buttonType="btn-danger"
+        onClick={() => this.props.onClickDelete(index)}
+      >
+        Delete
+      </Button>
+    </li>
   ))
 }
 ...
@@ -275,8 +275,8 @@ nano src/reducers/contactFormReducer.js
 
 ```javascript
 ...
-case 'contact_add':
-case 'contact_edit':
+case 'CONTACT_ADD':
+case 'CONTACT_EDIT':
   return {
 ...
 ```
