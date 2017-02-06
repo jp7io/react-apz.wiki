@@ -172,7 +172,7 @@ nano src/actions/index.js
 
 ```javascript
 export const contactFormUpdate = ({ prop, value }) => ({
-  type: 'contact_form_update',
+  type: 'CONTACT_FORM_UPDATE',
   payload: {
     prop,
     value
@@ -180,17 +180,17 @@ export const contactFormUpdate = ({ prop, value }) => ({
 });
 
 export const contactAdd = contact => ({
-  type: 'contact_add',
+  type: 'CONTACT_ADD',
   contact
 });
 ```
 
 The first function, `contactFormUpdate`, receives as argument an object with keys `prop` and
-`value` and returns an object with type `contact_form_update` and a payload with the same object
+`value` and returns an object with type `CONTACT_FORM_UPDATE` and a payload with the same object
 passed as argument. In that case, we used ES6 enhanced object literals to extract the object
 keys as variables. It's the shorthand for `(object) => const { prop, value } = object;`.
 
-The second function takes a `contact` argument and returns an action with type `contact_add` and
+The second function takes a `contact` argument and returns an action with type `CONTACT_ADD` and
 a payload of `contact: contact`, again using enhanced object literals to simplify code.
 
 Now, our reducers need to deal with these actions the right way.
@@ -208,7 +208,7 @@ const initialState = {
 
 export const contactFormReducer = (state = initialState, action) => {
   switch (action.type) {
-    case 'contact_form_update':
+    case 'CONTACT_FORM_UPDATE':
       return {
           ...state,
           [action.payload.prop]: action.payload.value
@@ -231,7 +231,7 @@ responsible for. Right now we only have three keys (`name`, `phone` and `email`)
 grows and we suddenly have 20 keys? Do we really need 20 different actions just to deal with value
 updating? But I digress.
 
-Now on to the `contact_add` action. 
+Now on to the `CONTACT_ADD` action. 
 
 ```bash
 nano src/reducers/contactsReducer.js
@@ -245,7 +245,7 @@ const initialState = {
 
 export const contactsReducer = (state = initialState, action) => {
   switch (action.type) {
-    case 'contact_add':
+    case 'CONTACT_ADD':
       return {
           ...state,
         contactList: state.contactList.concat(action.contact)
@@ -284,23 +284,25 @@ class ContactForm extends Component {
   }
   
   render() {
-    <form>
-      <div>
-        <label>Name</label>
-        <input type="text" value={this.props.name} onChange={event => this.handleChange(event, 'name')}  />
-      </div>
-      <div>
-        <label>Phone</label>
-        <input type="text" value={this.props.phone} onChange={event => this.handleChange(event, 'phone')}  />
-      </div>
-      <div>
-        <label>E-mail</label>
-        <input type="email" value={this.props.email} onChange={event => this.handleChange(event, 'email')}  />
-      </div>
-      <div>
-        <button type="submit" onClick={() => this.handleSubmit()}></button>
-      </div>
-    </form>
+    return (
+      <form>
+        <div>
+          <label>Name</label>
+          <input type="text" value={this.props.name} onChange={event => this.handleChange(event, 'name')}  />
+        </div>
+        <div>
+          <label>Phone</label>
+          <input type="text" value={this.props.phone} onChange={event => this.handleChange(event, 'phone')}  />
+        </div>
+        <div>
+          <label>E-mail</label>
+          <input type="email" value={this.props.email} onChange={event => this.handleChange(event, 'email')}  />
+        </div>
+        <div>
+          <button type="submit" onClick={() => this.handleSubmit()}></button>
+        </div>
+      </form>
+    )
   }
 }
 
@@ -349,23 +351,23 @@ class ContactForm extends Component {
 
   render() {
     return (
-        <form>
-          <div>
-            <label>Name</label>
-            <input type="text" value={this.props.name} onChange={event => this.handleChange(event, 'name')}  />
-          </div>
-          <div>
-            <label>Phone</label>
-            <input type="text" value={this.props.phone} onChange={event => this.handleChange(event, 'phone')}  />
-          </div>
-          <div>
-            <label>E-mail</label>
-            <input type="email" value={this.props.email} onChange={event => this.handleChange(event, 'email')}  />
-          </div>
-          <div>
-            <button type="submit" onClick={() => this.handleSubmit()}></button>
-          </div>
-        </form>
+      <form>
+        <div>
+          <label>Name</label>
+          <input type="text" value={this.props.name} onChange={event => this.handleChange(event, 'name')}  />
+        </div>
+        <div>
+          <label>Phone</label>
+          <input type="text" value={this.props.phone} onChange={event => this.handleChange(event, 'phone')}  />
+        </div>
+        <div>
+          <label>E-mail</label>
+          <input type="email" value={this.props.email} onChange={event => this.handleChange(event, 'email')}  />
+        </div>
+        <div>
+          <button type="submit" onClick={() => this.handleSubmit()}></button>
+        </div>
+      </form>
     );
   }
 }
@@ -511,7 +513,7 @@ export default App;
 
 Save, run `npm start` and try inserting a new contact. You'll notice that the app didn't
 bring us back to the initial page. This is where we will adapt our form submit button to be a
-link instead of a button, which, when clicked, will dispatch our `contact_add` action.
+link instead of a button, which, when clicked, will dispatch our `CONTACT_ADD` action.
 
 ```bash
 nano src/containers/ContactForm.js
