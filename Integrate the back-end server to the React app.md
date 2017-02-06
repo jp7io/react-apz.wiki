@@ -1,0 +1,367 @@
+Now that we have a full-fledged API and database persistence ready, we need to wire our app to it.
+In order to keep both the back-end server and the `create-react-app` server and our API running
+at the same time, we will install a lib called `concurrently` in dev via `npm`. The reason we're doing
+it only in dev is because `react-scripts` won't be needed in production and the app will be served
+by our Node.js server.
+
+```bash
+npm i -D concurrently
+```
+
+Once `concurrently` is installed, we will update the `start` script in our `package.json` file
+to enable starting both the front and back end servers at the same time.
+
+```bash
+nano package.json
+```
+
+```javascript
+...
+"start": "concurrently \"react-scripts start\" \"node server.js\"",
+...
+```
+
+This way, when we run `npm start`, we will be booting up both servers at the same time.
+
+## Retrieving data from the database
+
+We've now reached a situation where we will need to make asynchronous calls to the server constantly
+and update the Redux store with data coming from the MongoDB database. However, Redux as it comes
+out-of-the-box doesn't support asynchronous calls, so we will need to include a Redux middleware
+to handle such calls. This middleware is called `redux-thunk` and can be installed via `npm`.
+
+```bash
+npm i -S redux-thunk
+```
+
+`redux-thunk` allows us to return functions as well as objects in our action-creating functions.
+The functions returned receive a function as an argument, `dispatch`, that's much like the
+`mapDispatchToProps` function we always create when creating stateful components. Once `redux-thunk`
+is installed, we need to include it in our `index.js` file.
+
+```bash
+nano src/index.js
+```
+
+```javascript
+...
+import { createStore, applyMiddleware } from 'redux';
+...
+const store = createStore(reducer, {}, applyMiddleware(ReduxThunk));
+...
+```
+
+Now we can call async functions and dispatch actions inside their callbacks by returning a function
+instead of an object outright. Let's try creating a `contacts_fetch` action.
+
+```bash
+nano src/actions/index.js
+```
+
+```javascript
+...
+export const contactFetch = () => dispatch => {
+  fetch('http://localhost:8080/contacts')
+      .then(response => response.json())
+      .then(json => {
+        console.log(json);
+        
+        dispatch({
+          type: 'contact_fetch',
+          contacts: json
+        });
+      });
+};
+```
+
+```bash
+nano src/reducers/contactsReducer.js
+```
+
+```javascript
+...
+case 'contact_fetch':
+  return {
+      ...state,
+    contactList: action.contacts
+  };
+...
+```
+
+Now that we have an action creator and our reducer is ready to populate `contactList`, it's time
+to prep `ContactList` to list from the database. We will use a lifecycle method called `componentWillMount`
+to call the `contactFetch` action and wait for the server to respond. Once it does, `ContactList`
+will re-render with the items currently saved to the database.
+
+```bash
+nano src/containers/ContactList.js
+```
+
+```javascript
+...
+import { contactDelete, contactFetch } from '../actions';
+...
+class ContactList extends Component {
+  componentWillMount() {
+    this.props.onLoad();
+  }
+...
+const mapDispatchToProps = dispatch => ({
+  onClickDelete: index => dispatch(contactDelete(index)),
+  onLoad: () => dispatch(contactFetch())
+});
+...
+```
+
+Run `npm start`, then refresh the app. Nothing should show up, because our database is empty...
+But we have a problem.
+
+CORS (Cross-Origin Resource Sharing) is a security rule that browsers and servers enforce to avoid
+unauthorized external access. Then you might ask yourself, "but I'm in `localhost`!" Well, you are,
+but you have two different servers running in different ports, so they're, in a sense, remote to
+each other. The solution we'll apply here is to implement CORS to our back-end server.
+
+```bash
+npm i -D cors
+nano server.js
+```
+
+```javascript
+...
+let app = express();
+app.use(bodyParser.json());
+
+try {
+  const env = require('dotenv');
+  const cors = require('cors');
+
+  env.config({ silent: true });
+  app.use(cors());
+}
+catch(e) {
+  // Do nothing - if dotenv and cors are not installed then we probably don't need them
+}
+...
+```
+
+Now we shouldn't have any issue regarding CORS. Run `npm start` again and refresh the app. Still
+not listing anything, but this time it's legit about the MongoDB collection being empty. Let's add
+something to it via `curl` just so that we can see something listing on our screen.
+
+```bash
+curl -X POST -H "Content-Type: application/json" --data '{"name": "Jules", "email": "jules@example.com", "phone": "11111"}' http://localhost:8080/contacts
+```
+
+Refresh the app and you'll see a Jules on the list with number 1111 and e-mail jules@example.com.
+Now that we have real persistence, we won't lose data between refreshes like previously through
+this guide.
+
+## Inserting to the database
+
+The other actions are pretty much straightforward and little has to be done when it comes to
+modifying the reducers, since they're working as expected. We just have to adjust the actions
+to perform the requests then dispatch the actions when they're done.
+
+```bash
+nano src/actions/index.js
+```
+
+```javascript
+
+export const contactAdd = contact => dispatch => {
+  fetch('http://localhost:8080/contacts', {
+    method: "POST",
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify(contact)
+  })
+      .then(response => response.json())
+      .then(() => dispatch({
+        type: 'contact_add',
+        contact
+      }));
+};
+
+export const contactDelete = id => dispatch => {
+  fetch(`http://localhost:8080/contacts/${id}`, {
+    method: "DELETE"
+  })
+      .then(response => response.json())
+      .then(() => dispatch({
+        type: 'contact_delete',
+        id
+      }));
+};
+
+export const contactEdit = contact => dispatch => {
+  fetch(`http://localhost:8080/contacts/${contact.id}`, {
+    method: "PUT",
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify(contact)
+  })
+      .then(response => response.json())
+      .then(() => dispatch({
+        type: 'contact_edit',
+        contact
+      }));
+};
+
+export const contactFetch = () => dispatch => {
+  fetch('http://localhost:8080/contacts')
+      .then(response => response.json())
+      .then(json => {
+        console.log(json);
+
+        dispatch({
+          type: 'contact_fetch',
+          contacts: json
+        });
+      });
+};
+```
+
+Let's also refactor some changes to `contactsReducer` to reduce code repetition (following
+the DRY principle).
+
+```bash
+nano src/reducers/contactsReducer.js
+```
+
+```javascript
+const initialState = {
+  contactList: [],
+  loading: false
+};
+
+var index;
+
+export const contactsReducer = (state = initialState, action) => {
+  switch (action.type) {
+    case 'contact_add':
+      return {
+          ...state,
+        contactList: state.contactList.concat(action.contact)
+      };
+    case 'contact_delete':
+      index = findContactIndex(state, action.id);
+      return {
+          ...state,
+          contactList: [
+              ...state.contactList.slice(0, index),
+              ...state.contactList.slice(index + 1)
+          ]
+      };
+    case 'contact_edit':
+      index = findContactIndex(state, action.contact.id);
+      return {
+          ...state,
+          contactList: [
+              ...state.contactList.slice(0, index),
+              action.contact,
+              ...state.contactList.slice(index + 1)
+          ]
+      };
+    case 'contact_fetch':
+      return {
+          ...state,
+        contactList: action.contacts
+      };
+    default:
+      return state;
+  }
+};
+
+const findContactIndex = (state, id) => state.contactList.findIndex(c => c.id === id);
+```
+
+Refresh the app and test it to see if the changes reflect to the database.
+
+Well, it seems that, when we update a record, it doesn't reflect immediately to the user, but,
+when we refresh the page, we see the updates correctly. This is because `react-router` does not
+actually refresh the page, it just pushes state to the browser history and changes the component
+rendered to the screen by matching against the URI. This means that, after every dispatch call,
+we need to add a `dispatch(contactFetch())` line to every other action callbacks to update the
+Redux store with the new data. This, in turn, will force `ContactList` to re-render and show the
+correct information.
+
+Our `src/actions/index.js` should look like this:
+
+```javascript
+export const contactFormUpdate = ({ prop, value }) => ({
+  type: 'contact_form_update',
+  payload: {
+    prop,
+    value
+  }
+});
+
+export const contactAdd = contact => dispatch => {
+  fetch('http://localhost:8080/contacts', {
+    method: "POST",
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify(contact)
+  })
+      .then(response => response.json())
+      .then(() => {
+        dispatch({
+          type: 'contact_add',
+          contact
+        });
+        dispatch(contactFetch());
+      });
+};
+
+export const contactDelete = id => dispatch => {
+  fetch(`http://localhost:8080/contacts/${id}`, {
+    method: "DELETE"
+  })
+      .then(response => response.json())
+      .then(() => {
+        dispatch({
+          type: 'contact_delete',
+          id
+        });
+        dispatch(contactFetch());
+      });
+};
+
+export const contactEdit = contact => dispatch => {
+  fetch(`http://localhost:8080/contacts/${contact.id}`, {
+    method: "PUT",
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify(contact)
+  })
+      .then(response => response.json())
+      .then(() => {
+        dispatch({
+          type: 'contact_edit',
+          contact
+        });
+        dispatch(contactFetch());
+      });
+};
+
+export const contactFetch = () => dispatch => {
+  fetch('http://localhost:8080/contacts')
+      .then(response => response.json())
+      .then(json =>
+        dispatch({
+          type: 'contact_fetch',
+          contacts: json
+        }));
+};
+```
+
+Also, we don't need `uuid` anymore, so you can uninstall it at will.
+
+Refresh the app and test it. You'll see that the changes are kept parallel between the Redux
+state and the database.
+
+**Next step:** [Deploy to Heroku](/ultimagriever/rails-apz/wiki/Deploy-to-Heroku)
