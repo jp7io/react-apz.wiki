@@ -53,9 +53,12 @@ import Button from '../components/Button';
 ...
 <ul>
     {
-        this.props.contactList.map(({ name, phone, email }, index) => (
-          <li>{name} - {phone} - {email} - <Button buttonType="btn-danger" onClick={() => this.props.onClickDelete(index)}>Delete</Button></li>
-        ))
+      this.props.contactList.map(({ name, phone, email }, index) => (
+        <li>
+          {name} - {phone} - {email} - 
+          <Button buttonType="btn-danger" onClick={() => this.props.onClickDelete(index)}>Delete</Button>
+        </li>
+      ))
     }
 </ul>
 ...
