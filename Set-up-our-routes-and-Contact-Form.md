@@ -279,7 +279,6 @@ class ContactForm extends Component {
   
   handleSubmit() {
     const { name, phone, email } = this.props;
-    
     this.props.onSubmit({ name, phone, email });
   }
   
@@ -391,6 +390,10 @@ nano src/App.js
 ```
 
 ```javascript
+...
+import ContactList from './containers/ContactList';
+import ContactForm from './containers/ContactForm';
+import './App.css';
 ...
 <Match exactly pattern="/" component={ContactList} />
 <Match pattern="/new" component={ContactForm} />
