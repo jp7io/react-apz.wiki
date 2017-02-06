@@ -81,49 +81,7 @@ export default App;
 ```
 
 Now access [http://localhost:3000](http://localhost:3000) and see that our app is still working
-the exact same way as before, except if we try to access, for instance, [http://localhost:3000/asdf](http://localhost:3000/asdf),
-our `ContactList` won't be rendered.
-
-As a matter of fact, since `ContactList` is not being rendered yet, let's add a header to it just
-to ensure it's actually rendering, instead of us assuming and having to check the console if it's
-indeed there.
-
-```bash
-nano src/containers/ContactList.js
-```
-
-```javascript
-import React, { Component } from 'react';
-import { connect } from 'react-redux';
-
-class ContactList extends Component {
-  render() {
-    return (
-        <div>
-          <h1>Contacts</h1>
-          <ul>
-            {
-              this.props.contactList.map(({ name, phone, email }) => (
-                  <li>{name} - {phone} - {email}</li>
-              ))
-            }
-          </ul>
-        </div>
-    );
-  }
-}
-
-const mapStateToProps = state => ({
-  ...state.contacts
-});
-
-const mapDispatchToProps = dispatch => ({});
-
-export default connect(mapStateToProps, mapDispatchToProps)(ContactList);
-```
-
-Now we can see a big "Contacts" header signaling that our component is, indeed, working and being
-rendered.
+the exact same way as before, except if we try to access, for instance, [http://localhost:3000/asdf](http://localhost:3000/asdf), our `ContactList` won't be rendered.
 
 Next, we'll add a link above the contacts list pointing to a "Create Contact" page.
 
