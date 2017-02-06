@@ -51,6 +51,7 @@ export default class ContactForm extends Component {
 ```
 
 ```bash
+mv src/containers/ContactForm.js src/containers/ContactCreate.js # Rename the previous form 
 nano src/containers/ContactCreate.js
 ```
 
