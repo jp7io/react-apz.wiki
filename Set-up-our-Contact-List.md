@@ -87,6 +87,8 @@ import { connect } from 'react-redux';
 class ContactList extends Component {
   render() {
     return (
+      <div>
+        <h1>Contacts</h1>
         <ul>
           {
             this.props.contactList.map(({ name, phone, email }) => (
@@ -94,6 +96,7 @@ class ContactList extends Component {
             ))
           }
         </ul>
+      </div>
     );
   }
 }
