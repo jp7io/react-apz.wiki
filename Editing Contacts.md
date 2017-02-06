@@ -1,0 +1,288 @@
+Up until now, we have most of the CRUD functionalities going on: we can create new contacts,
+delete existing contacts and list them to the screen. Now we need only one thing: to be able to
+update contact data.
+
+For that, we will cover mostly what's remaining in our guide: dynamic routes with `react-router`,
+component lifecycle methods and more state manipulation with Redux.
+
+## Wiring up `ContactForm` to support editing
+
+Up until now, our `ContactForm` only supported creating new contacts, but now we have to break
+it down into two new stateful components and a stateless component: `ContactEdit` and `ContactCreate`
+will wrap `ContactForm`, which will become stateless, and each will have different states and
+dispatching functions and will render at different routes.
+
+Let's first split the `ContactCreate` component and make sure it still works as intended.
+
+### Coming up with `ContactCreate`
+
+```bash
+nano src/components/ContactForm.js
+```
+
+```javascript
+import React, { Component } from 'react';
+
+export default class ContactForm extends Component {
+  handleChange(event, prop) {
+    const { value } = event.target;
+    this.props.onChange({ prop, value });
+  }
+  
+  render() {
+    return (
+        <div>
+          <fieldset className="form-group">
+            <label htmlFor="name">Name</label>
+            <input type="text" id="name" className="form-control" value={this.props.name} onChange={event => this.handleChange(event, 'name')} placeholder="e.g. John Doe"  />
+          </fieldset>
+          <fieldset className="form-group">
+            <label htmlFor="phone">Phone</label>
+            <input type="text" id="phone" className="form-control" value={this.props.phone} onChange={event => this.handleChange(event, 'phone')} placeholder="(111) 111-111"  />
+          </fieldset>
+          <fieldset className="form-group">
+            <label htmlFor="email">E-mail</label>
+            <input type="email" id="email" className="form-control" value={this.props.email} onChange={event => this.handleChange(event, 'email')} placeholder="john.doe@example.com"  />
+          </fieldset>
+        </div>
+    );
+  }
+}
+```
+
+```bash
+nano src/containers/ContactCreate.js
+```
+
+```javascript
+...
+import ContactForm from '../components/ContactForm';
+
+...
+
+  render() {
+    console.log(this.props);
+    return (
+        <form className="form-horizontal">
+          <ContactForm {...this.props} />
+          <fieldset className="form-group">
+            <Link to="/" className="btn btn-primary" onClick={() => this.handleSubmit()}>Submit</Link>
+          </fieldset>
+        </form>
+    );
+  }
+  
+...
+
+export default connect(mapStateToProps, mapDispatchToProps)(ContactCreate);
+
+```
+
+Now let's fix the reference in our `App` component.
+
+```bash
+nano src/App.js
+```
+
+```javascript
+...
+import ContactCreate from './containers/ContactCreate';
+...
+          <Match pattern="/new" component={ContactCreate} />
+...
+```
+
+Save, run `npm start` and test the app to confirm the form is still working.
+
+### Adding an unique identifier to the Contact object
+
+In order to identify which record we're going to edit, we need a unique ID that sets the
+contact records apart, since none of the fields are truly unique.
+
+For that, we can use the `uuid` library that can be installed via `npm`.
+
+```bash
+npm i -S uuid
+nano src/actions/index.js
+```
+
+```javascript
+import uuid from 'uuid';
+...
+export const contactAdd = contact => ({
+  type: 'contact_add',
+  contact: {
+    id: uuid.v4(),
+    ...contact
+  }
+});
+...
+```
+
+### Coming up with `ContactEdit`
+
+To implement the new update functionality, we need to create a new action, `contact_edit`
+with the updated contact as argument and wire it up on `contactsReducer`. Here's how we're
+going to make it.
+
+```bash
+nano src/actions/index.js
+```
+
+```javascript
+...
+export const contactEdit = contact => ({
+  type: 'contact_edit',
+  contact
+});
+```
+
+```bash
+nano src/reducers/contactsReducer.js
+```
+
+```javascript
+...
+    case 'contact_edit':
+      const index = state.contactList.findIndex(c => c.id === action.contact.id);
+      return {
+          ...state,
+          contactList: [
+              ...state.contactList.slice(0, index),
+              action.contact,
+              ...state.contactList.slice(index + 1)
+          ]
+      };
+...
+```
+
+In the example above, we're looking for the index of the object that matches the unique ID
+to the one that we provided through the action and sliding it into the new state.
+
+Now let's come up with the `ContactEdit` stateful component. The route we will assign to `ContactEdit`
+has a dynamic parameter that we can access in the component via `this.props.params`. In this example,
+since we still don't have a backend server doing the database work for us, we will also include
+the contact list in the state so we can perform a search, but it will be removed later on.
+
+We will also use a component lifecycle method called `componentWillMount` that's automatically
+called prior to the first time the component renders on the screen. Inside it, we will locate
+the right contact based on the `contactId` passed via route (that we will create later) and
+update the Redux state accordingly.
+
+```bash
+nano src/containers/ContactEdit.js
+```
+
+```javascript
+import React, { Component } from 'react';
+import { connect } from 'react-redux';
+import Link from 'react-router/Link';
+import { contactFormUpdate, contactEdit } from '../actions';
+import ContactForm from '../components/ContactForm';
+
+class ContactEdit extends Component {
+  componentWillMount() {
+    const { contactId } = this.props.params;
+
+    const contact = this.props.contactList.find(c => c.id === contactId);
+
+    for (let key in contact) {
+      this.props.onChange({ prop: key, value: contact[key] });
+    }
+  }
+
+  handleSubmit() {
+    const { id, name, phone, email } = this.props;
+
+    this.props.onSubmit({ id, name, phone, email });
+  }
+
+  render() {
+    return (
+        <form className="form-horizontal">
+          <ContactForm {...this.props} />
+          <fieldset className="form-group">
+            <Link to="/" className="btn btn-primary" onClick={() => this.handleSubmit()}>Submit</Link>
+          </fieldset>
+        </form>
+    )
+  }
+}
+
+const mapStateToProps = state => ({
+    ...state.contactForm,
+    contactList: state.contacts.contactList
+});
+
+const mapDispatchToProps = dispatch => ({
+  onChange: ({ prop, value }) => dispatch(contactFormUpdate({ prop, value })),
+  onSubmit: contact => dispatch(contactEdit(contact))
+});
+
+export default connect(mapStateToProps, mapDispatchToProps)(ContactEdit);
+```
+
+Now that the `ContactEdit` component is ready, we need to set up a route for it on `App`.
+
+```bash
+nano src/App.js
+```
+
+```javascript
+...
+import ContactEdit from './containers/ContactEdit';
+...
+<Match pattern="/edit/:contactId" component={ContactEdit} />
+...
+```
+
+`/edit/:contactId` means that anything can go after `/edit/` and that value will be captured
+by the component through `this.props.params.contactId`, which we did in the `ContactEdit`
+component. So, everytime we need to edit a contact, we just need to pass the unique ID after
+`/edit/` and `ContactEdit` will know it.
+
+Now, let's include an edit link to the `ContactList` component.
+
+```bash
+nano src/containers/ContactList.js
+```
+
+```javascript
+...
+{
+  this.props.contactList.map(({ id, name, phone, email }, index) => (
+      <li key={index}>
+        {name} - {phone} - {email} - 
+        <Link to={`/edit/${id}`} className="btn btn-primary">Edit</Link> - 
+        <Button
+          buttonType="btn-danger"
+          onClick={() => this.props.onClickDelete(index)}
+        >
+          Delete
+        </Button>
+      </li>
+  ))
+}
+...
+```
+
+And, last but not least, reset the `contactForm` piece of state when the user finishes editing
+a contact.
+
+```bash
+nano src/reducers/contactFormReducer.js
+```
+
+```javascript
+...
+case 'contact_add':
+case 'contact_edit':
+  return {
+...
+```
+
+Save, run `npm start` and test.
+
+Now we have a complete CRUD... except we still don't have a database.
+
+**Next step:** [Create a back-end server and database](/ultimagriever/react-apz/wiki/Create-a-back-end-server-and-database)

@@ -6,3 +6,4 @@
 1. [Set up our Contact List](/ultimagriever/react-apz/wiki/Set-up-our-Contact-List)
 1. [Set up our routes and Contact Form](/ultimagriever/react-apz/wiki/Set-up-our-routes-and-Contact-Form)
 1. [Deleting a Contact from the Contact List](/ultimagriever/react-apz/wiki/Deleting-a-Contact-from-the-Contact-List)
+1. [Editing Contacts](/ultimagriever/react-apz/wiki/Editing-Contacts)
