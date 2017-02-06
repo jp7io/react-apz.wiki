@@ -9,3 +9,4 @@
 1. [Editing Contacts](/ultimagriever/react-apz/wiki/Editing-Contacts)
 1. [Create a back-end server and database](/ultimagriever/react-apz/wiki/Create-a-back-end-server-and-database)
 1. [Integrate the back-end server to the React app](/ultimagriever/react-apz/wiki/Integrate-the-back-end-server-to-the-React-app)
+1. [Deploy to Heroku](/ultimagriever/rails-apz/wiki/Deploy-to-Heroku)
