@@ -89,7 +89,7 @@ nano src/actions/index.js
 ```javascript
 ...
 export const contactDelete = index => ({
-  type: 'contact_delete',
+  type: 'CONTACT_DELETE',
   index
 });
 ```
@@ -102,13 +102,13 @@ nano src/reducers/contactsReducer.js
 
 ```javascript
 ...
-case 'contact_delete':
+case 'CONTACT_DELETE':
   return {
-      ...state,
-      contactList: [
-          ...state.contactList.slice(0, action.index),
-          ...state.contactList.slice(action.index + 1)
-      ]
+    ...state,
+    contactList: [
+      ...state.contactList.slice(0, action.index),
+      ...state.contactList.slice(action.index + 1)
+    ]
   };
 ...
 ```
@@ -118,7 +118,7 @@ Save, run `npm start` and try adding contacts then deleting them.
 Now, we've run into one bit of a problem. Whenever we try to add a new contact, the previous one
 is still filled in, as though we haven't changed anything at all! This is because we're not cleaning
 the form state up after we're inserting the new contact. For that, we just need to add a case
-for the action `contact_add` that resets the form whenever it's called.
+for the action `CONTACT_ADD` that resets the form whenever it's called.
 
 ```bash
 nano src/reducers/contactFormReducer.js
@@ -126,10 +126,10 @@ nano src/reducers/contactFormReducer.js
 
 ```javascript
 ...
-case 'contact_add':
+case 'CONTACT_ADD':
   return {
-      ...state,
-      ...initialState
+    ...state,
+    ...initialState
   };
 ...
 ```
