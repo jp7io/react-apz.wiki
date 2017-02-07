@@ -97,7 +97,7 @@ The final `src/actions/index.js` will look like this:
 
 ```javascript
 export const contactFormUpdate = ({ prop, value }) => ({
-  type: 'contact_form_update',
+  type: 'CONTACT_FORM_UPDATE',
   payload: {
     prop,
     value
@@ -145,7 +145,7 @@ export const contactEdit = contact => dispatch => {
   })
       .then(() => {
         dispatch({
-          type: 'contact_edit',
+          type: 'CONTACT_EDIT',
           contact
         });
         dispatch(contactFetch());
@@ -157,7 +157,7 @@ export const contactFetch = () => dispatch => {
       .then(response => response.json())
       .then(json =>
         dispatch({
-          type: 'contact_fetch',
+          type: 'CONTACT_FETCH',
           contacts: json
         }));
 };

@@ -67,7 +67,7 @@ export const contactFetch = () => dispatch => {
         console.log(json);
         
         dispatch({
-          type: 'contact_fetch',
+          type: 'CONTACT_FETCH',
           contacts: json
         });
       });
@@ -80,7 +80,7 @@ nano src/reducers/contactsReducer.js
 
 ```javascript
 ...
-case 'contact_fetch':
+case 'CONTACT_FETCH':
   return {
       ...state,
     contactList: action.contacts
@@ -204,7 +204,7 @@ export const contactEdit = contact => dispatch => {
   })
       .then(response => response.json())
       .then(() => dispatch({
-        type: 'contact_edit',
+        type: 'CONTACT_EDIT',
         contact
       }));
 };
@@ -216,7 +216,7 @@ export const contactFetch = () => dispatch => {
         console.log(json);
 
         dispatch({
-          type: 'contact_fetch',
+          type: 'CONTACT_FETCH',
           contacts: json
         });
       });
@@ -254,7 +254,7 @@ export const contactsReducer = (state = initialState, action) => {
               ...state.contactList.slice(index + 1)
           ]
       };
-    case 'contact_edit':
+    case 'CONTACT_EDIT':
       index = findContactIndex(state, action.contact.id);
       return {
           ...state,
@@ -264,7 +264,7 @@ export const contactsReducer = (state = initialState, action) => {
               ...state.contactList.slice(index + 1)
           ]
       };
-    case 'contact_fetch':
+    case 'CONTACT_FETCH':
       return {
           ...state,
         contactList: action.contacts
@@ -291,7 +291,7 @@ Our `src/actions/index.js` should look like this:
 
 ```javascript
 export const contactFormUpdate = ({ prop, value }) => ({
-  type: 'contact_form_update',
+  type: 'CONTACT_FORM_UPDATE',
   payload: {
     prop,
     value
@@ -341,7 +341,7 @@ export const contactEdit = contact => dispatch => {
       .then(response => response.json())
       .then(() => {
         dispatch({
-          type: 'contact_edit',
+          type: 'CONTACT_EDIT',
           contact
         });
         dispatch(contactFetch());
@@ -353,7 +353,7 @@ export const contactFetch = () => dispatch => {
       .then(response => response.json())
       .then(json =>
         dispatch({
-          type: 'contact_fetch',
+          type: 'CONTACT_FETCH',
           contacts: json
         }));
 };
