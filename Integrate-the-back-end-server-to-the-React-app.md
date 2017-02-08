@@ -17,7 +17,8 @@ nano package.json
 
 ```javascript
 ...
-"start": "concurrently \"react-scripts start\" \"node server.js\"",
+"scripts": {
+  "start": "concurrently \"react-scripts start\" \"node server.js\"",
 ...
 ```
 
