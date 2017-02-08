@@ -1,5 +1,5 @@
 In this tutorial, we're going to create a contact management app, much like the
-[React Native version](https://github.com/jp7internet/manager) that's already been created.
+[React Native version](https://github.com/ultimagriever/manager) that's already been created.
 
 We'll start by fleshing out the application state.
 
