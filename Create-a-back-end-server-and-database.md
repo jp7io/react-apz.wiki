@@ -201,6 +201,7 @@ structure we will use in this guide is the following:
 
 ```
 GET /contacts - list all contacts
+GET /contacts/:id - fetch contact by id
 POST /contacts - insert new contact
 PUT /contacts/:id - update contact
 DELETE /contacts/:id - delete contact
@@ -234,6 +235,16 @@ app.get('/contacts', (req, res) => {
       });
 
       res.status(200).json(contacts);
+    }
+  })
+});
+
+app.get('/contacts/:id', (req, res) => {
+  db.collection(COLLECTION).findOne({ _id: new ObjectID(req.params.id) }, (error, doc) => {
+    if (error) {
+      handleError(res, error.message, 'Failed to fetch countdown', 404);
+    } else {
+      res.status(200).json(doc);
     }
   })
 });
@@ -287,10 +298,13 @@ const handleError = (res, reason, message, code) => {
 Let's try it out. Run `node server.js` on your terminal, open a new tab then run `curl` against
 the new API routes.
 
+#### Listing contacts from the database
 ```
 $ curl http://localhost:8080/contacts
 []
 ```
+
+#### Inserting a new contact, then listing
 
 ```
 $ curl -X POST \
@@ -301,13 +315,20 @@ $ curl -X POST \
   {"name":"Jules","email":"jules@example.com","phone":"11111","_id":"5898a2b26868700d374f24cf"}
   
 $ curl http://localhost:8080/contacts
-[{"id":"5898a2b26868700d374f24cf","name":"Jules","phone":"11111","email":"jules@je11.com"}]
+[{"id":"5898a2b26868700d374f24cf","name":"Jules","phone":"11111","email":"jules@example.com"}]
 ```
 
 Note that, when we fetch the contacts via `GET`, the objects returned come with an `id` key,
 instead of `_id`. This is because we have adapted the fetched object structure to comply with
 what our React app has right now, which doesn't implicate in how the data is stored in MongoDB.
 
+#### Listing a contact by its ID
+```
+$ curl http://localhost:8080/contacts/5898a2b26868700d374f24cf
+{"name":"Jules","email":"jules@example.com","phone":"11111","_id":"5898a2b26868700d374f24cf"}
+```
+
+#### Updating existing contact, then listing
 ```
 $ curl -X PUT \
   -H "Content-Type: application/json" \
@@ -317,6 +338,7 @@ $ curl http://localhost:8080/contacts
 [{"id":"5898a2b26868700d374f24cf","name":"Julian","phone":"22222","email":"julian@example.com"}]
 ```
 
+#### Deleting existing contact, then listing
 ```
 $ curl -X DELETE http://localhost:8080/contacts/5898a2b26868700d374f24cf
 $ curl http://localhost:8080/contacts
