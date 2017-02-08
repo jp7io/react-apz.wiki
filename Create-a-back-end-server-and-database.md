@@ -247,7 +247,7 @@ app.post('/contacts', (req, res) => {
 
   db.collection(COLLECTION).insertOne(body, (error, doc) => {
     if (error) {
-      handleError(response, error.message, 'Failed to create contact');
+      handleError(res, error.message, 'Failed to create contact');
     } else {
       res.status(201).json(doc.ops[0]);
     }
@@ -273,7 +273,7 @@ app.delete('/contacts/:id', (req, res) => {
     if (error) {
       handleError(res, error.message, "Failed to delete countdown");
     } else {
-      response.status(204).end();
+      res.status(204).end();
     }
   })
 });
