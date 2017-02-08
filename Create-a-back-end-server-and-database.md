@@ -40,7 +40,6 @@ $ curl http://localhost:8080/
 {"message":"Hello World!"}
 ```
 
-
 ## Installing MongoDB
 
 To install MongoDB on your local machine, follow the instructions [here](https://docs.mongodb.com/manual/installation/?jmp=footer&_ga=1.245776839.214491575.1486388524).
@@ -160,6 +159,9 @@ nano server.js
 ```
 
 ```javascript
+const express = require('express');
+const bodyParser = require('body-parser');
+const { MongoClient, ObjectID } = require('mongodb');
 ...
 app.use(bodyParser.json());
 
