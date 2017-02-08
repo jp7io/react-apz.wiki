@@ -61,8 +61,15 @@ connecting to: test
 >
 ```
 
-Once the MongoDB console is up, create a new MongoDB database by running `db contacts`. If the
-`contacts` collection doesn't exist, it will be created. Exit the console, then install the
+Once the MongoDB console is up, create a new MongoDB database by running `use contacts`. If the
+`contacts` collection doesn't exist, it will be created.
+
+```
+> use contacts
+switched to db contacts
+```
+
+Exit the console, then install the
 Node.js MongoDB client to your app via `npm`.
 
 ```bash
