@@ -178,22 +178,22 @@ export const contactAdd = contact => dispatch => {
     },
     body: JSON.stringify(contact)
   })
-      .then(response => response.json())
-      .then(() => dispatch({
-        type: 'contact_add',
-        contact
-      }));
+    .then(response => response.json())
+    .then(() => dispatch({
+      type: 'CONTACT_ADD',
+      contact
+    }));
 };
 
 export const contactDelete = id => dispatch => {
   fetch(`http://localhost:8080/contacts/${id}`, {
     method: "DELETE"
   })
-      .then(response => response.json())
-      .then(() => dispatch({
-        type: 'contact_delete',
-        id
-      }));
+    .then(response => response.json())
+    .then(() => dispatch({
+      type: 'CONTACT_DELETE',
+      id
+    }));
 };
 
 export const contactEdit = contact => dispatch => {
@@ -204,24 +204,24 @@ export const contactEdit = contact => dispatch => {
     },
     body: JSON.stringify(contact)
   })
-      .then(response => response.json())
-      .then(() => dispatch({
-        type: 'CONTACT_EDIT',
-        contact
-      }));
+    .then(response => response.json())
+    .then(() => dispatch({
+      type: 'CONTACT_EDIT',
+      contact
+    }));
 };
 
 export const contactFetch = () => dispatch => {
   fetch('http://localhost:8080/contacts')
-      .then(response => response.json())
-      .then(json => {
-        console.log(json);
+    .then(response => response.json())
+    .then(json => {
+      console.log(json);
 
-        dispatch({
-          type: 'CONTACT_FETCH',
-          contacts: json
-        });
+      dispatch({
+        type: 'CONTACT_FETCH',
+        contacts: json
       });
+    });
 };
 ```
 
@@ -242,33 +242,33 @@ var index;
 
 export const contactsReducer = (state = initialState, action) => {
   switch (action.type) {
-    case 'contact_add':
+    case 'CONTACT_ADD':
       return {
-          ...state,
+        ...state,
         contactList: state.contactList.concat(action.contact)
       };
-    case 'contact_delete':
+    case 'CONTACT_DELETE':
       index = findContactIndex(state, action.id);
       return {
-          ...state,
-          contactList: [
-              ...state.contactList.slice(0, index),
-              ...state.contactList.slice(index + 1)
-          ]
+        ...state,
+        contactList: [
+          ...state.contactList.slice(0, index),
+          ...state.contactList.slice(index + 1)
+        ]
       };
     case 'CONTACT_EDIT':
       index = findContactIndex(state, action.contact.id);
       return {
-          ...state,
-          contactList: [
-              ...state.contactList.slice(0, index),
-              action.contact,
-              ...state.contactList.slice(index + 1)
-          ]
+        ...state,
+        contactList: [
+          ...state.contactList.slice(0, index),
+          action.contact,
+          ...state.contactList.slice(index + 1)
+        ]
       };
     case 'CONTACT_FETCH':
       return {
-          ...state,
+        ...state,
         contactList: action.contacts
       };
     default:
@@ -308,14 +308,14 @@ export const contactAdd = contact => dispatch => {
     },
     body: JSON.stringify(contact)
   })
-      .then(response => response.json())
-      .then(() => {
-        dispatch({
-          type: 'contact_add',
-          contact
-        });
-        dispatch(contactFetch());
+    .then(response => response.json())
+    .then(() => {
+      dispatch({
+        type: 'CONTACT_ADD',
+        contact
       });
+      dispatch(contactFetch());
+    });
 };
 
 export const contactDelete = id => dispatch => {
@@ -325,7 +325,7 @@ export const contactDelete = id => dispatch => {
     .then(response => response.json())
     .then(() => {
       dispatch({
-        type: 'contact_delete',
+        type: 'CONTACT_DELETE',
         id
       });
       dispatch(contactFetch());
