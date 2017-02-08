@@ -363,6 +363,41 @@ export const contactFetch = () => dispatch => {
 
 Also, we don't need `uuid` anymore, so you can uninstall it at will.
 
+## Refactoring `ContactList`
+
+Now that we're exclusively using MongoDB IDs instead of indexes, we need to refactor `ContactList`
+to pass these keys to the deletion button. The reducer will then search for the array index itself.
+
+```bash
+nano src/containers/ContactList.js
+```
+
+```javascript
+...
+<ul>
+{
+  this.props.contactList.map(({ id, name, phone, email }, index) => (
+    <li key={index}>
+      {name} - {phone} - {email} - 
+      <Link
+        to={`/edit/${id}`}
+        className="btn btn-primary"
+      >
+        Edit
+      </Link> - 
+      <Button
+        buttonType="btn-danger"
+        onClick={() => this.props.onClickDelete(id)}
+      >
+        Delete
+      </Button>
+    </li>
+  ))
+}
+</ul>
+...
+```
+
 Refresh the app and test it. You'll see that the changes are kept parallel between the Redux
 state and the database.
 
