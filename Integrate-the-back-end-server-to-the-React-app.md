@@ -401,4 +401,4 @@ nano src/containers/ContactList.js
 Refresh the app and test it. You'll see that the changes are kept parallel between the Redux
 state and the database.
 
-**Next step:** [Deploy to Heroku](/ultimagriever/rails-apz/wiki/Deploy-to-Heroku)
+**Next step:** [Deploy to Heroku](/ultimagriever/react-apz/wiki/Deploy-to-Heroku)
