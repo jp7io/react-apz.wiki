@@ -54,7 +54,7 @@ const store = createStore(reducer, {}, applyMiddleware(ReduxThunk));
 ```
 
 Now we can call async functions and dispatch actions inside their callbacks by returning a function
-instead of an object outright. Let's try creating a `contacts_fetch` action.
+instead of an object outright. Let's try creating a `CONTACT_FETCH` action.
 
 ```bash
 nano src/actions/index.js
