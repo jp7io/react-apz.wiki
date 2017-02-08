@@ -322,14 +322,14 @@ export const contactDelete = id => dispatch => {
   fetch(`http://localhost:8080/contacts/${id}`, {
     method: "DELETE"
   })
-      .then(response => response.json())
-      .then(() => {
-        dispatch({
-          type: 'contact_delete',
-          id
-        });
-        dispatch(contactFetch());
+    .then(response => response.json())
+    .then(() => {
+      dispatch({
+        type: 'contact_delete',
+        id
       });
+      dispatch(contactFetch());
+    });
 };
 
 export const contactEdit = contact => dispatch => {
@@ -340,24 +340,24 @@ export const contactEdit = contact => dispatch => {
     },
     body: JSON.stringify(contact)
   })
-      .then(response => response.json())
-      .then(() => {
-        dispatch({
-          type: 'CONTACT_EDIT',
-          contact
-        });
-        dispatch(contactFetch());
+    .then(response => response.json())
+    .then(() => {
+      dispatch({
+        type: 'CONTACT_EDIT',
+        contact
       });
+      dispatch(contactFetch());
+    });
 };
 
 export const contactFetch = () => dispatch => {
   fetch('http://localhost:8080/contacts')
-      .then(response => response.json())
-      .then(json =>
-        dispatch({
-          type: 'CONTACT_FETCH',
-          contacts: json
-        }));
+    .then(response => response.json())
+    .then(json =>
+      dispatch({
+        type: 'CONTACT_FETCH',
+        contacts: json
+      }));
 };
 ```
 
