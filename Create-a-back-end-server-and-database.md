@@ -7,7 +7,7 @@ to set up a server and [MongoDB](https://www.mongodb.com/) as the database engin
 Firstly, install `express` and `bodyParser` via `npm`.
 
 ```bash
-npm i -S express bodyParser
+npm i -S express body-parser
 nano server.js
 ```
 
