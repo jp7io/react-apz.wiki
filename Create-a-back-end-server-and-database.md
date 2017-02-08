@@ -244,7 +244,12 @@ app.get('/contacts/:id', (req, res) => {
     if (error) {
       handleError(res, error.message, 'Failed to fetch countdown', 404);
     } else {
-      res.status(200).json(doc);
+      res.status(200).json({
+        id: doc._id,
+        name: doc.name,
+        phone: doc.phone,
+        email: doc.email
+      });
     }
   })
 });
@@ -325,7 +330,7 @@ what our React app has right now, which doesn't implicate in how the data is sto
 #### Listing a contact by its ID
 ```
 $ curl http://localhost:8080/contacts/5898a2b26868700d374f24cf
-{"name":"Jules","email":"jules@example.com","phone":"11111","_id":"5898a2b26868700d374f24cf"}
+{"name":"Jules","email":"jules@example.com","phone":"11111","id":"5898a2b26868700d374f24cf"}
 ```
 
 #### Updating existing contact, then listing
