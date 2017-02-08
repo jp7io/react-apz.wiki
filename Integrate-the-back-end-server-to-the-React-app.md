@@ -169,6 +169,18 @@ nano src/actions/index.js
 ```
 
 ```javascript
+export const contactFetch = () => dispatch => {
+  fetch('http://localhost:8080/contacts')
+    .then(response => response.json())
+    .then(json => {
+      console.log(json);
+
+      dispatch({
+        type: 'CONTACT_FETCH',
+        contacts: json
+      });
+    });
+};
 
 export const contactAdd = contact => dispatch => {
   fetch('http://localhost:8080/contacts', {
@@ -182,17 +194,6 @@ export const contactAdd = contact => dispatch => {
     .then(() => dispatch({
       type: 'CONTACT_ADD',
       contact
-    }));
-};
-
-export const contactDelete = id => dispatch => {
-  fetch(`http://localhost:8080/contacts/${id}`, {
-    method: "DELETE"
-  })
-    .then(response => response.json())
-    .then(() => dispatch({
-      type: 'CONTACT_DELETE',
-      id
     }));
 };
 
@@ -211,17 +212,15 @@ export const contactEdit = contact => dispatch => {
     }));
 };
 
-export const contactFetch = () => dispatch => {
-  fetch('http://localhost:8080/contacts')
+export const contactDelete = id => dispatch => {
+  fetch(`http://localhost:8080/contacts/${id}`, {
+    method: "DELETE"
+  })
     .then(response => response.json())
-    .then(json => {
-      console.log(json);
-
-      dispatch({
-        type: 'CONTACT_FETCH',
-        contacts: json
-      });
-    });
+    .then(() => dispatch({
+      type: 'CONTACT_DELETE',
+      id
+    }));
 };
 ```
 
@@ -299,6 +298,18 @@ export const contactFormUpdate = ({ prop, value }) => ({
     value
   }
 });
+export const contactFetch = () => dispatch => {
+  fetch('http://localhost:8080/contacts')
+    .then(response => response.json())
+    .then(json => {
+      console.log(json);
+
+      dispatch({
+        type: 'CONTACT_FETCH',
+        contacts: json
+      });
+    });
+};
 
 export const contactAdd = contact => dispatch => {
   fetch('http://localhost:8080/contacts', {
@@ -309,27 +320,10 @@ export const contactAdd = contact => dispatch => {
     body: JSON.stringify(contact)
   })
     .then(response => response.json())
-    .then(() => {
-      dispatch({
-        type: 'CONTACT_ADD',
-        contact
-      });
-      dispatch(contactFetch());
-    });
-};
-
-export const contactDelete = id => dispatch => {
-  fetch(`http://localhost:8080/contacts/${id}`, {
-    method: "DELETE"
-  })
-    .then(response => response.json())
-    .then(() => {
-      dispatch({
-        type: 'CONTACT_DELETE',
-        id
-      });
-      dispatch(contactFetch());
-    });
+    .then(() => dispatch({
+      type: 'CONTACT_ADD',
+      contact
+    }));
 };
 
 export const contactEdit = contact => dispatch => {
@@ -341,23 +335,21 @@ export const contactEdit = contact => dispatch => {
     body: JSON.stringify(contact)
   })
     .then(response => response.json())
-    .then(() => {
-      dispatch({
-        type: 'CONTACT_EDIT',
-        contact
-      });
-      dispatch(contactFetch());
-    });
+    .then(() => dispatch({
+      type: 'CONTACT_EDIT',
+      contact
+    }));
 };
 
-export const contactFetch = () => dispatch => {
-  fetch('http://localhost:8080/contacts')
+export const contactDelete = id => dispatch => {
+  fetch(`http://localhost:8080/contacts/${id}`, {
+    method: "DELETE"
+  })
     .then(response => response.json())
-    .then(json =>
-      dispatch({
-        type: 'CONTACT_FETCH',
-        contacts: json
-      }));
+    .then(() => dispatch({
+      type: 'CONTACT_DELETE',
+      id
+    }));
 };
 ```
 
@@ -395,6 +387,61 @@ nano src/containers/ContactList.js
   ))
 }
 </ul>
+...
+```
+
+## Refactoring `ContactEdit`
+
+Now that we have an actual database to fetch data from, instead of loading up the entire list
+of contacts to `ContactEdit`'s state and looking for the desired contact on that list, we will
+fetch the contact directly from the database. For that, we'll create a new function that will
+automatically update the form state once the contact has been fetched.
+
+```bash
+nano src/actions/index.js
+```
+
+```javascript
+...
+export const contactFetchById = id => dispatch => {
+  fetch(`${process.env.REACT_APP_URL}/contacts/${id}`)
+    .then(response => response.json())
+    .then(json => {
+      for (let key in json) {
+        dispatch(contactFormUpdate({ prop: key, value: json[key] }));
+      }
+    });
+};
+...
+```
+
+Note that we haven't actually created a new action, instead we're dispatching an already
+created action that just updates the form state.
+
+Now, let's update the `ContactEdit` component to reflect these changes.
+
+```bash
+nano src/containers/ContactEdit.js
+```
+
+```javascript
+...
+import { contactFormUpdate, contactEdit, contactFetchById } from '../actions';
+...
+componentWillMount() {
+  const { contactId } = this.props.params;  
+  this.props.onLoad(contactId);
+}
+...
+const mapStateToProps = state => ({
+    ...state.contactForm
+});
+
+const mapDispatchToProps = dispatch => ({
+  onLoad: id => dispatch(contactFetchById(id)),
+  onChange: ({ prop, value }) => dispatch(contactFormUpdate({ prop, value })),
+  onSubmit: contact => dispatch(contactEdit(contact))
+});
 ...
 ```
 
