@@ -318,7 +318,7 @@ $ curl http://localhost:8080/contacts
 ```
 
 ```
-$ curl -X DELETE http://localhost:8080/5898a2b26868700d374f24cf
+$ curl -X DELETE http://localhost:8080/contacts/5898a2b26868700d374f24cf
 $ curl http://localhost:8080/contacts
 []
 ```
