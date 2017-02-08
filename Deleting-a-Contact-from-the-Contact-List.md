@@ -141,4 +141,4 @@ outcomes can make your app go awry.
 Try running `npm start` and inserting more contacts. You'll see that the form is now reset
 everytime.
 
-**Next step:** [Editing Contacts](/ultimagriever/react-apz/wiki/Editing-Contacts)
+**Next step:** [Editing Contacts](/jp7internet/react-apz/wiki/Editing-Contacts)

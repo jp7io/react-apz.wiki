@@ -143,7 +143,7 @@ export default App;
 
 Since our `contactList` is still empty, this component won't show anything.
 
-**Next step:** [Set up our routes and Contact Form](/ultimagriever/react-apz/wiki/Set-up-our-routes-and-Contact-Form)
+**Next step:** [Set up our routes and Contact Form](/jp7internet/react-apz/wiki/Set-up-our-routes-and-Contact-Form)
 
 ##### Tidbit
 `{ ...var }` is *object spreading* notation from ES7 that means "associate all keys and values

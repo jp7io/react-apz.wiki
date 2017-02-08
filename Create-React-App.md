@@ -21,4 +21,4 @@ npm start
 
 Should the port 3000 be busy, you will be prompted to use a different port number.
 
-**Next step:** [Create a Contact Manager app](/ultimagriever/react-apz/wiki/Create-a-Contact-Manager-app)
+**Next step:** [Create a Contact Manager app](/jp7internet/react-apz/wiki/Create-a-Contact-Manager-app)

@@ -542,4 +542,4 @@ This will point us to the `ContactList` page again, while showing us a new item 
 list showing the new contact's name, phone and e-mail. Try adding other contacts before going
 to the next step.
 
-**Next step:** [Deleting a Contact from the Contact List](/ultimagriever/react-apz/wiki/Deleting-a-Contact-from-the-Contact-List)
+**Next step:** [Deleting a Contact from the Contact List](/jp7internet/react-apz/wiki/Deleting-a-Contact-from-the-Contact-List)

@@ -1,5 +1,5 @@
 In this tutorial, we're going to create a contact management app, much like the
-[React Native version](https://github.com/ultimagriever/manager) that's already been created.
+[React Native version](https://github.com/jp7internet/manager) that's already been created.
 
 We'll start by fleshing out the application state.
 
@@ -139,4 +139,4 @@ export default combineReducers({
 If we call the function returned by the `combineReducers` call we created, we would have the
 same object shown at the beginning of the guide.
 
-**Next step:** [Setting Up the Application Store](/ultimagriever/react-apz/wiki/Setting-Up-the-Application-Store)
+**Next step:** [Setting Up the Application Store](/jp7internet/react-apz/wiki/Setting-Up-the-Application-Store)

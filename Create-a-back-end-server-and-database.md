@@ -325,4 +325,4 @@ $ curl http://localhost:8080/contacts
 
 Our back-end API is fully tested and ready to go.
 
-**Next step:** [Integrate the back-end server to the React app](/ultimagriever/react-apz/wiki/Integrate-the-back-end-server-to-the-React-app)
+**Next step:** [Integrate the back-end server to the React app](/jp7internet/react-apz/wiki/Integrate-the-back-end-server-to-the-React-app)
