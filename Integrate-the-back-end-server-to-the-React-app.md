@@ -64,15 +64,15 @@ nano src/actions/index.js
 ...
 export const contactFetch = () => dispatch => {
   fetch('http://localhost:8080/contacts')
-      .then(response => response.json())
-      .then(json => {
-        console.log(json);
-        
-        dispatch({
-          type: 'CONTACT_FETCH',
-          contacts: json
-        });
+    .then(response => response.json())
+    .then(json => {
+      console.log(json);
+      
+      dispatch({
+        type: 'CONTACT_FETCH',
+        contacts: json
       });
+    });
 };
 ```
 
