@@ -5,14 +5,14 @@ has gained popularity and the number of boilerplates there were around.
 To create a new React app from scratch, open your Terminal and run:
 ```bash
 npm install -g create-react-app
-create-react-app my-app
+create-react-app react-apz
 ```
 `create-react-app` does all the configuration and dependency installation necessary to have a blank React
 app up and running.
 
 Once the app has been created, navigate into the directory and start the app:
 ```bash
-cd my-app
+cd react-apz
 npm start
 ```
 
