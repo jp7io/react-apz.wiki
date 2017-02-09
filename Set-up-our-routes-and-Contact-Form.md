@@ -6,49 +6,23 @@ have to wire up application routes so we can skip through pages.
 
 ## React Router
 
-We'll use a library called `react-router` to enable multiple pages on our app. It will, technically,
-remain a SPA (Single Page Application), since `react-router` does not really make HTTP requests
-when you switch between routes, but the routes will stay accessible if you access them directly.
+We'll use a library called `react-router-dom` to enable multiple pages on our app. It will,
+technically, remain a SPA (Single Page Application), since `react-router-dom` does not
+really make HTTP requests when you switch between routes, but the routes will stay accessible
+if you access them directly.
 
-Let's install `react-router` in our app.
+Let's install `react-router-dom` in our app.
 
 ```bash
-npm i -S react-router@4.0.0-alpha.6
+npm i -S react-router-dom@next
 ```
 
-`react-router` in its `4.0.0-alpha.6` version uses React components to structure the routes.
-We wrap the application in a `Router` higher-order component, then we set up the routes by
-calling the components within a `Match` component that's responsible for comparing the current
-URL of the page and the pattern passed to it and determining whether the component should be
-rendered.
+`react-router` uses React components to structure the routes. We wrap the application in a 
+`Router` higher-order component, then we set up the routes by calling the components within
+a `Route` component that's responsible for comparing the current URL of the page and the
+pattern passed to it and determining whether the component should be rendered.
 
 Let's do it with our app and associate the root path (`/`) to `ContactList`.
-
-```bash
-nano src/index.js
-```
-
-```javascript
-import React from 'react';
-import ReactDOM from 'react-dom';
-import { Provider } from 'react-redux';
-import { createStore } from 'redux';
-import Router from 'react-router/BrowserRouter';
-import reducer from './reducers';
-import App from './App';
-import './index.css';
-
-const store = createStore(reducer);
-
-ReactDOM.render(
-  <Provider store={store}>
-    <Router>
-      <App />
-    </Router>
-  </Provider>,
-  document.getElementById('root')
-);
-```
 
 ```bash
 nano src/App.js
@@ -56,7 +30,7 @@ nano src/App.js
 
 ```javascript
 import React, { Component } from 'react';
-import Match from 'react-router/Match';
+import { BrowserRouter as Router, Route } from 'react-router-dom';
 import logo from './logo.svg';
 import ContactList from './containers/ContactList';
 import './App.css';
@@ -64,15 +38,17 @@ import './App.css';
 class App extends Component {
   render() {
     return (
-      <div className="App">
-        <div className="App-header">
-          <img src={logo} className="App-logo" alt="logo" />
-          <h2>Contact List</h2>
+      <Router>
+        <div className="App">
+          <div className="App-header">
+            <img src={logo} className="App-logo" alt="logo" />
+            <h2>Contact List</h2>
+          </div>
+          <div className="App-intro">
+            <Route exact path="/" component={ContactList} />
+          </div>
         </div>
-        <div className="App-intro">
-          <Match exactly pattern="/" component={ContactList} />
-        </div>
-      </div>
+      </Router>
     );
   }
 }
@@ -81,7 +57,8 @@ export default App;
 ```
 
 Now access [http://localhost:3000](http://localhost:3000) and see that our app is still working
-the exact same way as before, except if we try to access, for instance, [http://localhost:3000/asdf](http://localhost:3000/asdf), our `ContactList` won't be rendered.
+the exact same way as before, except if we try to access, for instance,
+[http://localhost:3000/asdf](http://localhost:3000/asdf), our `ContactList` won't be rendered.
 
 Next, we'll add a link above the contacts list pointing to a "Create Contact" page.
 
@@ -91,6 +68,7 @@ nano src/containers/ContactList.js
 
 ```javascript
 import React, { Component } from 'react';
+import { withRouter } from 'react-router-dom';
 import { connect } from 'react-redux';
 import Link from 'react-router/Link';
 
@@ -120,14 +98,19 @@ const mapStateToProps = state => ({
 
 const mapDispatchToProps = dispatch => ({});
 
-export default connect(mapStateToProps, mapDispatchToProps)(ContactList);
+export default connect(mapStateToProps, mapDispatchToProps)(withRouter(ContactList));
 ```
 
 If we click the link we created, our component will vanish. That's because we instructed the
 router to match *exactly* the `/` route in order to render the `ContactList` component. Had we
-not added the `exactly` prop to the `Match` component, we would still see the `ContactList`
+not added the `exact` prop to the `Route` component, we would still see the `ContactList`
 component rendered. But we don't want the list showing up while we're creating or editing a
 contact, so we set it up to render only when the current route is `/`.
+
+Note that we have wrapped `ContactList` with a `withRouter` function. `withRouter` wraps our
+component in a higher-order component that gives us access to the `router` object and allows
+us to see information about the route. It also re-renders the component every time the route
+changes and ensures it's always up-to-date.
 
 ## Create the `ContactForm` component
 
@@ -137,6 +120,7 @@ nano src/containers/ContactForm.js
 
 ```javascript
 import React, { Component } from 'react';
+import { withRouter } from 'react-router-dom';
 import { connect } from 'react-redux';
 
 class ContactForm extends Component {
@@ -153,7 +137,7 @@ const mapDispatchToProps = dispatch => ({
 
 });
 
-export default connect(mapStateToProps, mapDispatchToProps)(ContactForm);
+export default connect(mapStateToProps, mapDispatchToProps)(withRouter(ContactForm));
 ```
 
 Since we're going to actually submit the form and perform changes to the application state,
@@ -269,6 +253,7 @@ nano src/containers/ContactForm.js
 
 ```javascript
 import React, { Component } from 'react';
+import { withRouter } from 'react-router-dom';
 import { connect } from 'react-redux';
 
 class ContactForm extends Component {
@@ -313,7 +298,7 @@ const mapDispatchToProps = dispatch => ({
 
 });
 
-export default connect(mapStateToProps, mapDispatchToProps)(ContactForm);
+export default connect(mapStateToProps, mapDispatchToProps)(withRouter(ContactForm));
 ```
 
 Now, where are the `onChange` and `onSubmit` props that we're calling, but they seem to come
@@ -334,6 +319,7 @@ nano src/containers/ContactForm.js
 ```javascript
 import React, { Component } from 'react';
 import { connect } from 'react-redux';
+import { withRouter } from 'react-router-dom';
 import { contactFormUpdate, contactAdd } from '../actions';
 
 class ContactForm extends Component {
@@ -380,7 +366,7 @@ const mapDispatchToProps = dispatch => ({
   onSubmit: contact => dispatch(contactAdd(contact))
 });
 
-export default connect(mapStateToProps, mapDispatchToProps)(ContactForm);
+export default connect(mapStateToProps, mapDispatchToProps)(withRouter(ContactForm));
 ```
 
 Well, it's not rendering to the screen yet when we go to `/new`, so let's set the route up.
@@ -395,8 +381,8 @@ import ContactList from './containers/ContactList';
 import ContactForm from './containers/ContactForm';
 import './App.css';
 ...
-<Match exactly pattern="/" component={ContactList} />
-<Match pattern="/new" component={ContactForm} />
+<Route exact path="/" component={ContactList} />
+<Route path="/new" component={ContactForm} />
 ...
 ```
 
@@ -436,6 +422,7 @@ nano src/containers/ContactForm.js
 ```javascript
 import React, { Component } from 'react';
 import { connect } from 'react-redux';
+import { withRouter } from 'react-router-dom';
 import { contactFormUpdate, contactAdd } from '../actions';
 
 class ContactForm extends Component {
@@ -482,7 +469,7 @@ const mapDispatchToProps = dispatch => ({
   onSubmit: contact => dispatch(contactAdd(contact))
 });
 
-export default connect(mapStateToProps, mapDispatchToProps)(ContactForm);
+export default connect(mapStateToProps, mapDispatchToProps)(withRouter(ContactForm));
 ```
 
 ```bash
@@ -491,7 +478,7 @@ nano src/App.js
 
 ```javascript
 import React, { Component } from 'react';
-import Match from 'react-router/Match';
+import { BrowserRouter as Router, Route } from 'react-router-dom';
 import logo from './logo.svg';
 import ContactList from './containers/ContactList';
 import ContactForm from './containers/ContactForm';
@@ -500,13 +487,15 @@ import './App.css';
 class App extends Component {
   render() {
     return (
-      <div style={{ margin: 20 }}>
-        <h2>Contacts Manager</h2>
-        <div className="container">
-          <Match exactly pattern="/" component={ContactList} />
-          <Match pattern="/new" component={ContactForm} />
+      <Router>
+        <div style={{ margin: 20 }}>
+          <h2>Contacts Manager</h2>
+          <div className="container">
+            <Route exact path="/" component={ContactList} />
+            <Route path="/new" component={ContactForm} />
+          </div>
         </div>
-      </div>
+      </Router>
     );
   }
 }
@@ -524,7 +513,7 @@ nano src/containers/ContactForm.js
 
 ```javascript
 ...
-import Link from 'react-router/Link';
+import { Link } from 'react-router-dom';
 ...
 render() {
   ...

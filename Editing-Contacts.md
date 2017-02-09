@@ -75,7 +75,7 @@ import ContactForm from '../components/ContactForm';
   
 ...
 
-export default connect(mapStateToProps, mapDispatchToProps)(ContactCreate);
+export default connect(mapStateToProps, mapDispatchToProps)(withRouter(ContactCreate));
 
 ```
 
@@ -89,7 +89,7 @@ nano src/App.js
 ...
 import ContactCreate from './containers/ContactCreate';
 ...
-          <Match pattern="/new" component={ContactCreate} />
+          <Router path="/new" component={ContactCreate} />
 ...
 ```
 
@@ -177,13 +177,13 @@ nano src/containers/ContactEdit.js
 ```javascript
 import React, { Component } from 'react';
 import { connect } from 'react-redux';
-import Link from 'react-router/Link';
+import { Link, withRouter } from 'react-router-dom';
 import { contactFormUpdate, contactEdit } from '../actions';
 import ContactForm from '../components/ContactForm';
 
 class ContactEdit extends Component {
   componentWillMount() {
-    const { contactId } = this.props.params;
+    const { contactId } = this.props.match.params;
 
     const contact = this.props.contactList.find(c => c.id === contactId);
 
@@ -220,7 +220,7 @@ const mapDispatchToProps = dispatch => ({
   onSubmit: contact => dispatch(contactEdit(contact))
 });
 
-export default connect(mapStateToProps, mapDispatchToProps)(ContactEdit);
+export default connect(mapStateToProps, mapDispatchToProps)(withRouter(ContactEdit));
 ```
 
 Now that the `ContactEdit` component is ready, we need to set up a route for it on `App`.
@@ -233,7 +233,7 @@ nano src/App.js
 ...
 import ContactEdit from './containers/ContactEdit';
 ...
-<Match pattern="/edit/:contactId" component={ContactEdit} />
+<Route path="/edit/:contactId" component={ContactEdit} />
 ...
 ```
 
