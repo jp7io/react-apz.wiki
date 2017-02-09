@@ -120,31 +120,37 @@ But we have a problem.
 
 CORS (Cross-Origin Resource Sharing) is a security rule that browsers and servers enforce to avoid
 unauthorized external access. Then you might ask yourself, "but I'm in `localhost`!" Well, you are,
-but you have two different servers running in different ports, so they're, in a sense, remote to
-each other. The solution we'll apply here is to implement CORS to our back-end server.
+but you have two different servers running in different ports and that violates the same-origin
+policy. For this, we are going to proxy all local requests to the back-end server.
+
+### Proxying to the back-end server
+
+When we create a React app via `create-react-app`, it's actually wrapping a [Webpack](https://webpack.github.io/)
+module bundler in a black box that handles all the configuration for us so that we don't have
+to worry about doing too much setup to start developing our app. And, when we run `npm start`
+in dev, the app is actually running on a Webpack dev server with all the configuration necessary,
+including hot reloading. That's why we have two servers in development, but only one in production.
+This is also why we had to implement CORS only in development. But CORS isn't actually needed, since
+Webpack has a feature called *server proxying* that points all local AJAX requests to the
+address we provide.
+
+Since Webpack is in a black box, we will provide the server address via `package.json`, which
+Webpack reads and fetches information from.
 
 ```bash
-npm i -D cors
-nano server.js
+nano package.json
 ```
 
 ```javascript
 ...
-let app = express();
-app.use(bodyParser.json());
-
-try {
-  const env = require('dotenv');
-  const cors = require('cors');
-
-  env.config({ silent: true });
-  app.use(cors());
-}
-catch(e) {
-  // Do nothing - if dotenv and cors are not installed then we probably don't need them
-}
+"scripts": {
+  ...
+},
+"proxy": "http://localhost:8080"
 ...
 ```
+
+Run `npm start` again and the changes should reflect now.
 
 Now we shouldn't have any issue regarding CORS. Run `npm start` again and refresh the app. Still
 not listing anything, but this time it's legit about the MongoDB collection being empty. Let's add
@@ -170,7 +176,7 @@ nano src/actions/index.js
 
 ```javascript
 export const contactFetch = () => dispatch => {
-  fetch('http://localhost:8080/contacts')
+  fetch('/contacts')
     .then(response => response.json())
     .then(json => {
       console.log(json);
@@ -183,7 +189,7 @@ export const contactFetch = () => dispatch => {
 };
 
 export const contactAdd = contact => dispatch => {
-  fetch('http://localhost:8080/contacts', {
+  fetch('/contacts', {
     method: "POST",
     headers: {
       'Content-Type': 'application/json'
@@ -198,7 +204,7 @@ export const contactAdd = contact => dispatch => {
 };
 
 export const contactEdit = contact => dispatch => {
-  fetch(`http://localhost:8080/contacts/${contact.id}`, {
+  fetch(`/contacts/${contact.id}`, {
     method: "PUT",
     headers: {
       'Content-Type': 'application/json'
@@ -213,7 +219,7 @@ export const contactEdit = contact => dispatch => {
 };
 
 export const contactDelete = id => dispatch => {
-  fetch(`http://localhost:8080/contacts/${id}`, {
+  fetch(`/contacts/${id}`, {
     method: "DELETE"
   })
     .then(response => response.json())
@@ -299,7 +305,7 @@ export const contactFormUpdate = ({ prop, value }) => ({
   }
 });
 export const contactFetch = () => dispatch => {
-  fetch('http://localhost:8080/contacts')
+  fetch('/contacts')
     .then(response => response.json())
     .then(json => {
       console.log(json);
@@ -312,7 +318,7 @@ export const contactFetch = () => dispatch => {
 };
 
 export const contactAdd = contact => dispatch => {
-  fetch('http://localhost:8080/contacts', {
+  fetch('/contacts', {
     method: "POST",
     headers: {
       'Content-Type': 'application/json'
@@ -327,7 +333,7 @@ export const contactAdd = contact => dispatch => {
 };
 
 export const contactEdit = contact => dispatch => {
-  fetch(`http://localhost:8080/contacts/${contact.id}`, {
+  fetch(`/contacts/${contact.id}`, {
     method: "PUT",
     headers: {
       'Content-Type': 'application/json'
@@ -342,7 +348,7 @@ export const contactEdit = contact => dispatch => {
 };
 
 export const contactDelete = id => dispatch => {
-  fetch(`http://localhost:8080/contacts/${id}`, {
+  fetch(`/contacts/${id}`, {
     method: "DELETE"
   })
     .then(response => response.json())
@@ -404,7 +410,7 @@ nano src/actions/index.js
 ```javascript
 ...
 export const contactFetchById = id => dispatch => {
-  fetch(`${process.env.REACT_APP_URL}/contacts/${id}`)
+  fetch(`/contacts/${id}`)
     .then(response => response.json())
     .then(json => {
       for (let key in json) {

@@ -73,104 +73,6 @@ Use heroku addons:docs mongolab to view documentation
 
 Notice that `MONGODB_URI` is already set for our app.
 
-## Setting env variables
-
-In order to set our env variables on Heroku, instead of deploying an `.env` file, we set them
-directly to the environment by running `heroku config:set KEY=value`. The app will then be able
-to see these vars through `process.env`.
-
-### Tidbit
-`create-react-app` also supports env variables. The vars that can be used on React apps created
-through `create-react-app` must begin with `REACT_APP_`. Since our dev app url is different from
-the production URL, we will add a `REACT_APP_URL` variable to our local `.env` with the value
-`http://localhost:8080`.
-
-```bash
-echo "REACT_APP_URL=http://localhost:8080" >> .env
-echo "REACT_APP_URL=" >> .env.example
-```
-
-Now, let's replace every instance of `http://localhost:8080` from our app's source code with
-`process.env.REACT_APP_URL`.
-
-The final `src/actions/index.js` will look like this:
-
-```javascript
-export const contactFormUpdate = ({ prop, value }) => ({
-  type: 'CONTACT_FORM_UPDATE',
-  payload: {
-    prop,
-    value
-  }
-});
-
-export const contactAdd = contact => dispatch => {
-  fetch(`${process.env.REACT_APP_URL}/contacts`, {
-    method: "POST",
-    headers: {
-      'Content-Type': 'application/json'
-    },
-    body: JSON.stringify(contact)
-  })
-      .then(response => response.json())
-      .then(() => {
-        dispatch({
-          type: 'contact_add',
-          contact
-        });
-        dispatch(contactFetch());
-      });
-};
-
-export const contactDelete = id => dispatch => {
-  fetch(`${process.env.REACT_APP_URL}/contacts/${id}`, {
-    method: "DELETE"
-  })
-      .then(() => {
-        dispatch({
-          type: 'contact_delete',
-          id
-        });
-        dispatch(contactFetch());
-      });
-};
-
-export const contactEdit = contact => dispatch => {
-  fetch(`${process.env.REACT_APP_URL}/contacts/${contact.id}`, {
-    method: "PUT",
-    headers: {
-      'Content-Type': 'application/json'
-    },
-    body: JSON.stringify(contact)
-  })
-      .then(() => {
-        dispatch({
-          type: 'CONTACT_EDIT',
-          contact
-        });
-        dispatch(contactFetch());
-      });
-};
-
-export const contactFetch = () => dispatch => {
-  fetch(`${process.env.REACT_APP_URL}/contacts`)
-      .then(response => response.json())
-      .then(json =>
-        dispatch({
-          type: 'CONTACT_FETCH',
-          contacts: json
-        }));
-};
-```
-
-Now we just need to set `REACT_APP_URL` to Heroku's env.
-
-```
-$ heroku config:set REACT_APP_URL=https://quiet-badlands-18267.herokuapp.com
-Setting REACT_APP_URL and restarting ⬢ quiet-badlands-18267... done, v4
-REACT_APP_URL: https://quiet-badlands-18267.herokuapp.com
-```
-
 ## Deploying the app
 
 With that done, we now need to add a script to `package.json` called `heroku-postbuild` that
@@ -203,7 +105,6 @@ The final `package.json` should look like this:
   "private": true,
   "devDependencies": {
     "concurrently": "^3.1.0",
-    "cors": "^2.8.1",
     "dotenv": "^4.0.0"
   },
   "dependencies": {
@@ -223,8 +124,10 @@ The final `package.json` should look like this:
     "start": "concurrently \"react-scripts start\" \"node server.js\"",
     "build": "react-scripts build",
     "test": "react-scripts test --env=jsdom",
-    "eject": "react-scripts eject"
-  }
+    "eject": "react-scripts eject",
+    "heroku-postbuild": "react-scripts build"
+  },
+  "proxy": "http://localhost:8080"
 }
 ```
 
