@@ -59,18 +59,24 @@ nano src/containers/ContactCreate.js
 ...
 import ContactForm from '../components/ContactForm';
 
-...
+class ContactCreate extends Component {
+    handleSubmit() {
+        const { name, phone, email } = this.props;
 
-  render() {
-    return (
-      <form className="form-horizontal">
-        <ContactForm {...this.props} />
-        <fieldset className="form-group">
-          <Link to="/" className="btn btn-primary" onClick={() => this.handleSubmit()}>Submit</Link>
-        </fieldset>
-      </form>
-    );
-  }
+        this.props.onSubmit({ name, phone, email });
+    }
+
+    render() {
+        return (
+            <form className="form-horizontal">
+                <ContactForm {...this.props} />
+                <fieldset className="form-group">
+                    <Link to="/" className="btn btn-primary" onClick={() => this.handleSubmit()}>Submit</Link>
+                </fieldset>
+            </form>
+        );
+    }
+}
   
 ...
 
