@@ -84,12 +84,11 @@ as dictates the [Twelve-Factor App tenets](https://12factor.net/).
 To use `.env` in Node.js, we need to install the `dotenv` library via `yarn`.
 
 ```bash
-yarn add -D dotenv
+yarn add dotenv --dev
 ```
 
-`-D` is shorthand for `--dev`, and the reason we're installing this as a dev dependency is
-that we're going to deploy our app to [Heroku](https://www.heroku.com/home) and it doesn't need
-a `.env` file at all to work.
+The reason we're installing this as a dev dependency is that we're going to deploy our app to
+[Heroku](https://www.heroku.com/home) and it doesn't need a `.env` file at all to work.
 
 Once the `dotenv` lib is installed, load it up on `server.js` wrapped in a `try-catch` block. The
 reason why we will do it is because `dotenv` won't be installed in production and the require will

@@ -5,7 +5,7 @@ it only in dev is because `react-scripts` won't be needed in production and the 
 by our Node.js server.
 
 ```bash
-yarn add -D concurrently
+yarn add concurrently --dev
 ```
 
 Once `concurrently` is installed, we will update the `start` script in our `package.json` file
