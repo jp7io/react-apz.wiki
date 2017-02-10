@@ -259,6 +259,8 @@ const initialState = {
   loading: false
 };
 
+const findContactIndex = (state, id) => state.contactList.findIndex(c => c.id === id);
+
 export const contactsReducer = (state = initialState, action) => {
   switch (action.type) {
     case 'CONTACT_ADD':
@@ -296,8 +298,6 @@ export const contactsReducer = (state = initialState, action) => {
       return state;
   }
 };
-
-const findContactIndex = (state, id) => state.contactList.findIndex(c => c.id === id);
 ```
 
 Refresh the app and test it to see if the changes reflect to the database.
@@ -434,9 +434,9 @@ export const contactFetchById = id => dispatch => {
   fetch(`/contacts/${id}`)
     .then(response => response.json())
     .then(json => {
-      for (let key in json) {
+      Object.keys(json).forEach(key =>
         dispatch(contactFormUpdate({ prop: key, value: json[key] }));
-      }
+      );
     });
 };
 ...
