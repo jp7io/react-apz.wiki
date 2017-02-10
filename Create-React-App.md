@@ -2,7 +2,7 @@
 `create-react-app` is the official React App boilerplate created by Facebook after noticing how much React
 has gained popularity and the number of boilerplates there were around.
 
-We're using [Yarn](https://yarnpkg.com/en/) as the dependency manager instead of `yarn`, because
+We're using [Yarn](https://yarnpkg.com/en/) as the dependency manager instead of `npm`, because
 of speed and flat dependency structure that makes our app more lightweight and without redundant
 packages.
 
