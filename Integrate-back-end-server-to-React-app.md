@@ -65,9 +65,7 @@ nano src/actions/index.js
 export const contactFetch = () => dispatch => {
   fetch('http://localhost:8080/contacts')
     .then(response => response.json())
-    .then(json => {
-      console.log(json);
-      
+    .then(json => {    
       dispatch({
         type: 'CONTACT_FETCH',
         contacts: json
@@ -150,6 +148,18 @@ nano package.json
 ...
 ```
 
+Change the API endpoint to use port 3000:
+
+```bash
+nano src/actions/index.js
+```
+```javascript
+...
+fetch('http://localhost:3000/contacts')
+...
+```
+
+
 Run `yarn start` again and the changes should reflect now.
 
 Now we shouldn't have any issue regarding CORS. Run `yarn start` again and refresh the app. Still
@@ -179,8 +189,6 @@ export const contactFetch = () => dispatch => {
   fetch('/contacts')
     .then(response => response.json())
     .then(json => {
-      console.log(json);
-
       dispatch({
         type: 'CONTACT_FETCH',
         contacts: json
@@ -308,8 +316,6 @@ export const contactFetch = () => dispatch => {
   fetch('/contacts')
     .then(response => response.json())
     .then(json => {
-      console.log(json);
-
       dispatch({
         type: 'CONTACT_FETCH',
         contacts: json
