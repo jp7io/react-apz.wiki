@@ -331,16 +331,6 @@ export const contactFetch = () => dispatch => {
           }));
 };
 
-export const contactFetchById = id => dispatch => {
-  fetch(`/contacts/${id}`)
-    .then(response => response.json())
-    .then(json => {
-      for (let key in json) {
-        dispatch(contactFormUpdate({ prop: key, value: json[key] }));
-      }
-    });
-};
-
 export const contactAdd = contact => dispatch => {
   fetch(`/contacts`, {
     method: "POST",
