@@ -69,9 +69,8 @@ nano src/containers/ContactList.js
 
 ```javascript
 import React, { Component } from 'react';
-import { withRouter } from 'react-router-dom';
+import { Link, withRouter } from 'react-router-dom';
 import { connect } from 'react-redux';
-import Link from 'react-router/Link';
 
 class ContactList extends Component {
   render() {
