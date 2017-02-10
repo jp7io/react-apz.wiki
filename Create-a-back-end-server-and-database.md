@@ -285,6 +285,7 @@ app.post('/contacts', (req, res) => {
   
   if (!(body.name || body.email)) {
     handleError(res, "Invalid user input", "Must provide name and e-mail at least.", 400);
+    return;
   }
 
   db.collection(COLLECTION).insertOne(body, (error, doc) => {
