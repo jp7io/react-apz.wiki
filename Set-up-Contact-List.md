@@ -150,7 +150,7 @@ git add .
 git commit -m "Create ContactList component"
 ```
 
-**Next step:** [Set up our routes and Contact Form](/jp7internet/react-apz/wiki/Set-up-our-routes-and-Contact-Form)
+**Next step:** [Set up routes and Contact Form](/jp7internet/react-apz/wiki/Set-up-routes-and-Contact-Form)
 
 ##### Tidbit
 `{ ...var }` is *object spreading* notation from ES7 that means "associate all keys and values

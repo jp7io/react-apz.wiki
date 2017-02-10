@@ -18,7 +18,7 @@ Let's install `react-router-dom` in our app.
 yarn add react-router-dom@next
 ```
 
-`react-router-dom` uses React components to structure the routes. We wrap the application in a 
+`react-router-dom` uses React components to structure the routes. We wrap the application in a
 `Router` higher-order component, then we set up the routes by calling the components within
 a `Route` component that's responsible for comparing the current URL of the page and the
 pattern passed to it and determining whether the component should be rendered.
@@ -216,7 +216,7 @@ responsible for. Right now we only have three keys (`name`, `phone` and `email`)
 grows and we suddenly have 20 keys? Do we really need 20 different actions just to deal with value
 updating? But I digress.
 
-Now on to the `CONTACT_ADD` action. 
+Now on to the `CONTACT_ADD` action.
 
 ```bash
 nano src/reducers/contactsReducer.js
@@ -262,12 +262,12 @@ class ContactForm extends Component {
     const { value } = event.target;
     this.props.onChange({ prop, value });
   }
-  
+
   handleSubmit() {
     const { name, phone, email } = this.props;
     this.props.onSubmit({ name, phone, email });
   }
-  
+
   render() {
     return (
       <form>
@@ -537,4 +537,4 @@ git add .
 git commit -m "Create contacts form and add routing"
 ```
 
-**Next step:** [Deleting a Contact from the Contact List](/jp7internet/react-apz/wiki/Deleting-a-Contact-from-the-Contact-List)
+**Next step:** [Delete a Contact](/jp7internet/react-apz/wiki/Delete-a-Contact)

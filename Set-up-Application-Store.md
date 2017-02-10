@@ -80,4 +80,4 @@ git add .
 git commit -m "Create application store and wire it up to the app"
 ```
 
-**Next step:** [Set up our Contact List](/jp7internet/react-apz/wiki/Set-up-our-Contact-List)
+**Next step:** [Set up Contact List](/jp7internet/react-apz/wiki/Set-up-Contact-List)

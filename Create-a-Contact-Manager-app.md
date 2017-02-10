@@ -26,7 +26,7 @@ The app state will look more or less like this:
 
 ### Redux
 Since we're using Redux to manage app state, we will only have one 'global' state, shared by
-the components connected to Redux. 
+the components connected to Redux.
 
 To use Redux in our app, we will need 2 libraries for starters: `redux` and `react-redux`.
 
@@ -110,7 +110,7 @@ of the page.
 
 In the beginning of the guide, we said the application would have a global state, yet we have
 created 2 reducers, each with a different piece of state.
- 
+
 In order to create one state out of the 2 reducers we have created, we'll need to combine the
 reducers using a function from the `redux` library called `combineReducers`.
 
@@ -141,4 +141,4 @@ git add .
 git commit -m "Add Redux libraries and create reducers"
 ```
 
-**Next step:** [Setting Up the Application Store](/jp7internet/react-apz/wiki/Setting-Up-the-Application-Store)
+**Next step:** [Set up Application Store](/jp7internet/react-apz/wiki/Set-up-Application-Store)

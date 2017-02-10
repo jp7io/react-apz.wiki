@@ -55,7 +55,7 @@ import Button from '../components/Button';
   {
     this.props.contactList.map(({ name, phone, email }, index) => (
       <li>
-        {name} - {phone} - {email} - 
+        {name} - {phone} - {email} -
         <Button buttonType="btn-danger" onClick={() => this.props.onClickDelete(index)}>Delete</Button>
       </li>
     ))
@@ -146,4 +146,4 @@ git add .
 git commit -m "Add feature to delete contacts"
 ```
 
-**Next step:** [Editing Contacts](/jp7internet/react-apz/wiki/Editing-Contacts)
+**Next step:** [Edit a Contact](/jp7internet/react-apz/wiki/Edit-a-Contact)

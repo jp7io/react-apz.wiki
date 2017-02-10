@@ -282,7 +282,7 @@ app.get('/contacts/:id', (req, res) => {
 
 app.post('/contacts', (req, res) => {
   const { body }  = req;
-  
+
   if (!(body.name || body.email)) {
     handleError(res, "Invalid user input", "Must provide name and e-mail at least.", 400);
     return;
@@ -299,9 +299,9 @@ app.post('/contacts', (req, res) => {
 
 app.put('/contacts/:id', (req, res) => {
   let { body } = req;
-  
+
   delete body.id;
-  
+
   db.collection(COLLECTION).updateOne({ _id: new ObjectID(req.params.id) }, body, (error, doc) => {
     if (error) {
       handleError(res, error.message, 'Failed to update contact');
@@ -343,9 +343,9 @@ $ curl -X POST \
   -H "Content-Type: application/json" \
   --data '{"name": "Jules", "email": "jules@example.com", "phone": "11111"}' \
   http://localhost:8080/contacts
-  
+
   {"name":"Jules","email":"jules@example.com","phone":"11111","_id":"5898a2b26868700d374f24cf"}
-  
+
 $ curl http://localhost:8080/contacts
 [{"id":"5898a2b26868700d374f24cf","name":"Jules","phone":"11111","email":"jules@example.com"}]
 ```
@@ -384,4 +384,4 @@ git add .
 git commit -m "Create back-end server and configure MongoDB database"
 ```
 
-**Next step:** [Integrate the back-end server to the React app](/jp7internet/react-apz/wiki/Integrate-the-back-end-server-to-the-React-app)
+**Next step:** [Integrate back-end server to React App](/jp7internet/react-apz/wiki/Integrate-back-end-server-to-React-App)

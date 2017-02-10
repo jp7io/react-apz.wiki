@@ -36,4 +36,4 @@ git add .
 git commit -m "Create React App"
 ```
 
-**Next step:** [Create a Contact Manager app](/jp7internet/react-apz/wiki/Create-a-Contact-Manager-app)
+**Next step:** [Create a Contact Manager App](/jp7internet/react-apz/wiki/Create-a-Contact-Manager-App)
