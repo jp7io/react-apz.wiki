@@ -156,13 +156,7 @@ echoing to the terminal's `stdout` will fail. So let's do it the hard way: open 
 and add it manually.
 
 ```bash
-nano .gitignore
-```
-
-```
-...
-.env*
-!.env.example
+echo '!.env.example' >> .gitignore
 ```
 
 Git should be seeing your `.env.example` file now.
