@@ -155,10 +155,17 @@ nano src/actions/index.js
 ```
 ```javascript
 ...
-fetch('http://localhost:3000/contacts')
-...
+export const contactFetch = () => dispatch => {
+  fetch('/contacts')
+    .then(response => response.json())
+    .then(json => {
+      dispatch({
+        type: 'CONTACT_FETCH',
+        contacts: json
+      });
+    });
+};
 ```
-
 
 Run `yarn start` again and the changes should reflect now.
 
