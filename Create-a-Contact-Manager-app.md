@@ -34,9 +34,6 @@ To use Redux in our app, we will need 2 libraries for starters: `redux` and `rea
 yarn add redux react-redux
 ```
 
-Once the libraries have been installed, we'll create a directory called `reducers` where
-we'll store our reducers.
-
 #### Reducers
 Reducers, in Redux, are functions responsible for modifying the application state. They receive
 the current state object and an action object that represents how the state should change, then
