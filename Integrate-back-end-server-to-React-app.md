@@ -192,6 +192,7 @@ nano src/actions/index.js
 ```
 
 ```javascript
+...
 export const contactFetch = () => dispatch => {
   fetch('/contacts')
     .then(response => response.json())
@@ -319,30 +320,43 @@ export const contactFormUpdate = ({ prop, value }) => ({
     value
   }
 });
+
 export const contactFetch = () => dispatch => {
-  fetch('/contacts')
+  fetch(`/contacts`)
+      .then(response => response.json())
+      .then(json =>
+          dispatch({
+            type: 'CONTACT_FETCH',
+            contacts: json
+          }));
+};
+
+export const contactFetchById = id => dispatch => {
+  fetch(`/contacts/${id}`)
     .then(response => response.json())
     .then(json => {
-      dispatch({
-        type: 'CONTACT_FETCH',
-        contacts: json
-      });
+      for (let key in json) {
+        dispatch(contactFormUpdate({ prop: key, value: json[key] }));
+      }
     });
 };
 
 export const contactAdd = contact => dispatch => {
-  fetch('/contacts', {
+  fetch(`/contacts`, {
     method: "POST",
     headers: {
       'Content-Type': 'application/json'
     },
     body: JSON.stringify(contact)
   })
-    .then(response => response.json())
-    .then(() => dispatch({
-      type: 'CONTACT_ADD',
-      contact
-    }));
+      .then(response => response.json())
+      .then(() => {
+        dispatch({
+          type: 'CONTACT_ADD',
+          contact
+        });
+        dispatch(contactFetch());
+      });
 };
 
 export const contactEdit = contact => dispatch => {
@@ -353,22 +367,26 @@ export const contactEdit = contact => dispatch => {
     },
     body: JSON.stringify(contact)
   })
-    .then(response => response.json())
-    .then(() => dispatch({
-      type: 'CONTACT_EDIT',
-      contact
-    }));
+      .then(() => {
+        dispatch({
+          type: 'CONTACT_EDIT',
+          contact
+        });
+        dispatch(contactFetch());
+      });
 };
 
 export const contactDelete = id => dispatch => {
   fetch(`/contacts/${id}`, {
     method: "DELETE"
   })
-    .then(response => response.json())
-    .then(() => dispatch({
-      type: 'CONTACT_DELETE',
-      id
-    }));
+      .then(() => {
+        dispatch({
+          type: 'CONTACT_DELETE',
+          id
+        });
+        dispatch(contactFetch());
+      });
 };
 ```
 
