@@ -51,7 +51,7 @@ All actions in the application must have unique names, even though there's more 
 ##### Example of an action
 ```javascript
 {
-  type: 'action_type',
+  type: 'ACTION_TYPE',
   payload: 'value'
 }
 ```
