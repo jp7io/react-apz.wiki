@@ -192,9 +192,9 @@ class ContactEdit extends Component {
 
     const contact = this.props.contactList.find(c => c.id === contactId);
 
-    for (let key in contact) {
+    Object.keys(contact).forEach(key =>
       this.props.onChange({ prop: key, value: contact[key] });
-    }
+    );
   }
 
   handleSubmit() {
