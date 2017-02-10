@@ -9,4 +9,4 @@
 1. [Edit a Contact](/jp7internet/react-apz/wiki/Edit-a-Contact)
 1. [Create a back-end server and database](/jp7internet/react-apz/wiki/Create-a-back-end-server-and-database)
 1. [Integrate back-end server to React App](/jp7internet/react-apz/wiki/Integrate-back-end-server-to-React-App)
-1. [Deploy to Heroku](/jp7internet/rails-apz/wiki/Deploy-to-Heroku)
+1. [Deploy to Heroku](/jp7internet/react-apz/wiki/Deploy-to-Heroku)
