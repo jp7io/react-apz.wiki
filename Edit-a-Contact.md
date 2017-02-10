@@ -62,7 +62,6 @@ import ContactForm from '../components/ContactForm';
 ...
 
   render() {
-    console.log(this.props);
     return (
       <form className="form-horizontal">
         <ContactForm {...this.props} />
