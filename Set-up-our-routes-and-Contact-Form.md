@@ -6,18 +6,19 @@ have to wire up application routes so we can skip through pages.
 
 ## React Router
 
-We'll use a library called `react-router-dom` to enable multiple pages on our app. It will,
-technically, remain a SPA (Single Page Application), since `react-router-dom` does not
-really make HTTP requests when you switch between routes, but the routes will stay accessible
-if you access them directly.
+We'll use a library called `react-router-dom` to enable multiple pages on our app. `react-router-dom`
+is a [React Router](https://reacttraining.com/react-router/api) `v4` sub-package that contains
+all the components we need for a React.js web app. It will, technically, remain a SPA (Single Page
+Application), since `react-router-dom` does not really make HTTP requests when you switch
+between routes, but the routes will stay accessible if you access them directly.
 
 Let's install `react-router-dom` in our app.
 
 ```bash
-npm i -S react-router-dom@next
+yarn add react-router-dom@next
 ```
 
-`react-router` uses React components to structure the routes. We wrap the application in a 
+`react-router-dom` uses React components to structure the routes. We wrap the application in a 
 `Router` higher-order component, then we set up the routes by calling the components within
 a `Route` component that's responsible for comparing the current URL of the page and the
 pattern passed to it and determining whether the component should be rendered.
@@ -503,7 +504,7 @@ class App extends Component {
 export default App;
 ```
 
-Save, run `npm start` and try inserting a new contact. You'll notice that the app didn't
+Save, run `yarn start` and try inserting a new contact. You'll notice that the app didn't
 bring us back to the initial page. This is where we will adapt our form submit button to be a
 link instead of a button, which, when clicked, will dispatch our `CONTACT_ADD` action.
 
@@ -528,7 +529,12 @@ render() {
 ```
 
 This will point us to the `ContactList` page again, while showing us a new item in our bulleted
-list showing the new contact's name, phone and e-mail. Try adding other contacts before going
-to the next step.
+list showing the new contact's name, phone and e-mail. Try adding other contacts before committing
+the changes and going to the next step.
+
+```bash
+git add .
+git commit -m "Create contacts form and add routing"
+```
 
 **Next step:** [Deleting a Contact from the Contact List](/jp7internet/react-apz/wiki/Deleting-a-Contact-from-the-Contact-List)

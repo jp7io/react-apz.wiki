@@ -93,17 +93,17 @@ import ContactCreate from './containers/ContactCreate';
 ...
 ```
 
-Save, run `npm start` and test the app to confirm the form is still working.
+Save, run `yarn start` and test the app to confirm the form is still working.
 
 ### Adding an unique identifier to the Contact object
 
 In order to identify which record we're going to edit, we need a unique ID that sets the
 contact records apart, since none of the fields are truly unique.
 
-For that, we can use the `uuid` library that can be installed via `npm`.
+For that, we can use the `uuid` library that can be installed via `yarn`.
 
 ```bash
-npm i -S uuid
+yarn add uuid
 nano src/actions/index.js
 ```
 
@@ -282,8 +282,14 @@ case 'CONTACT_EDIT':
 ...
 ```
 
-Save, run `npm start` and test.
+Save, run `yarn start` and test.
 
-Now we have a complete CRUD... except we still don't have a database.
+Now we have a complete CRUD... except we still don't have a database. Commit the changes and
+let's do the next step.
+
+```bash
+git add .
+git commit -m "Add an edit form and new routes to the app"
+```
 
 **Next step:** [Create a back-end server and database](/jp7internet/react-apz/wiki/Create-a-back-end-server-and-database)

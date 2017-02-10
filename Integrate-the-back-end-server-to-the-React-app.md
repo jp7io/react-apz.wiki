@@ -1,11 +1,11 @@
 Now that we have a full-fledged API and database persistence ready, we need to wire our app to it.
 In order to keep both the back-end server and the `create-react-app` server and our API running
-at the same time, we will install a lib called `concurrently` in dev via `npm`. The reason we're doing
+at the same time, we will install a lib called `concurrently` in dev via `yarn`. The reason we're doing
 it only in dev is because `react-scripts` won't be needed in production and the app will be served
 by our Node.js server.
 
 ```bash
-npm i -D concurrently
+yarn add -D concurrently
 ```
 
 Once `concurrently` is installed, we will update the `start` script in our `package.json` file
@@ -22,17 +22,17 @@ nano package.json
 ...
 ```
 
-This way, when we run `npm start`, we will be booting up both servers at the same time.
+This way, when we run `yarn start`, we will be booting up both servers at the same time.
 
 ## Retrieving data from the database
 
 We've now reached a situation where we will need to make asynchronous calls to the server constantly
 and update the Redux store with data coming from the MongoDB database. However, Redux as it comes
 out-of-the-box doesn't support asynchronous calls, so we will need to include a Redux middleware
-to handle such calls. This middleware is called `redux-thunk` and can be installed via `npm`.
+to handle such calls. This middleware is called `redux-thunk` and can be installed via `yarn`.
 
 ```bash
-npm i -S redux-thunk
+yarn add redux-thunk
 ```
 
 `redux-thunk` allows us to return functions as well as objects in our action-creating functions.
@@ -115,7 +115,7 @@ const mapDispatchToProps = dispatch => ({
 ...
 ```
 
-Run `npm start`, then refresh the app. Nothing should show up, because our database is empty...
+Run `yarn start`, then refresh the app. Nothing should show up, because our database is empty...
 But we have a problem.
 
 CORS (Cross-Origin Resource Sharing) is a security rule that browsers and servers enforce to avoid
@@ -127,7 +127,7 @@ policy. For this, we are going to proxy all local requests to the back-end serve
 
 When we create a React app via `create-react-app`, it's actually wrapping a [Webpack](https://webpack.github.io/)
 module bundler in a black box that handles all the configuration for us so that we don't have
-to worry about doing too much setup to start developing our app. And, when we run `npm start`
+to worry about doing too much setup to start developing our app. And, when we run `yarn start`
 in dev, the app is actually running on a Webpack dev server with all the configuration necessary,
 including hot reloading. That's why we have two servers in development, but only one in production.
 This is also why we had to implement CORS only in development. But CORS isn't actually needed, since
@@ -150,9 +150,9 @@ nano package.json
 ...
 ```
 
-Run `npm start` again and the changes should reflect now.
+Run `yarn start` again and the changes should reflect now.
 
-Now we shouldn't have any issue regarding CORS. Run `npm start` again and refresh the app. Still
+Now we shouldn't have any issue regarding CORS. Run `yarn start` again and refresh the app. Still
 not listing anything, but this time it's legit about the MongoDB collection being empty. Let's add
 something to it via `curl` just so that we can see something listing on our screen.
 
@@ -453,5 +453,10 @@ const mapDispatchToProps = dispatch => ({
 
 Refresh the app and test it. You'll see that the changes are kept parallel between the Redux
 state and the database.
+
+```bash
+git add .
+git commit -m "Integrate app's front-end to back-end"
+```
 
 **Next step:** [Deploy to Heroku](/jp7internet/react-apz/wiki/Deploy-to-Heroku)

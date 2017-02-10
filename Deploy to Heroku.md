@@ -131,6 +131,21 @@ The final `package.json` should look like this:
 }
 ```
 
+##### Heroku issues with Yarn
+
+As of the last time this guide was updated (02/10/2017), issues have arisen with using `yarn`
+to build the app's dependencies. Heroku automatically uses `yarn` upon detecting a `yarn.lock`
+file in your source code. However, inconsistencies have been reported lately and it's highly
+likely that your app may fail to build when deploying to Heroku, so, in the meantime, we will
+add `yarn.lock` to a `.slugignore` file, so Heroku ignores `yarn.lock` and proceeds to install
+the app's dependencies via `npm`.
+
+```bash
+echo "yarn.lock" >> .slugignore
+git add .
+git commit -m "Ignore yarn.lock when deploying to production"
+```
+
 Lastly, we need to tell Heroku what it should run to serve the app, namely `node server.js`.
 To do that, we will create a `Procfile` that will describe the type of process to run (whether
 it's a web server, a queue worker etc.) and what the process will run (e.g. the command line).
@@ -151,6 +166,11 @@ Now, that we're good to go, commit all of your changes to your Git repo (or, if 
 started a Git repo yet, run `git init` then `heroku git:remote`, then commit your changes).
 
 After committing all of the changes to your app, run `git push heroku master`.
+
+```bash
+git add .
+git commit -m "Add Procfile"
+```
 
 ```
 $ git push heroku master

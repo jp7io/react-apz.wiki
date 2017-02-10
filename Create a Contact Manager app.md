@@ -4,7 +4,7 @@ In this tutorial, we're going to create a contact management app, much like the
 We'll start by fleshing out the application state.
 
 ## Determining Application State structure
-Since our app is fairly straightforward, we're only going to have two pieces of state: `contacts`
+Our app is fairly straightforward: we're only going to have two pieces of state, `contacts`
 and `contactForm`. The `contacts` piece of state will contain the contact list and whether it's
 loading the list or not, while `contactForm` will contain the form data that will be submitted
 by the user.
@@ -29,11 +29,10 @@ Since we're using Redux to manage app state, we will only have one 'global' stat
 the components connected to Redux. 
 
 To use Redux in our app, we will need 2 libraries for starters: `redux` and `react-redux`.
-```bash
-npm i -S redux react-redux
-```
 
-`npm i -S` is a shorthand for `npm install --save` that we'll use in this example.
+```bash
+yarn add redux react-redux
+```
 
 Once the libraries have been installed, we'll create a directory called `reducers` where
 we'll store our reducers.
@@ -138,5 +137,11 @@ export default combineReducers({
 
 If we call the function returned by the `combineReducers` call we created, we would have the
 same object shown at the beginning of the guide.
+
+Let's commit our changes and head to the next step.
+```
+git add .
+git commit -m "Add Redux libraries and create reducers"
+```
 
 **Next step:** [Setting Up the Application Store](/jp7internet/react-apz/wiki/Setting-Up-the-Application-Store)

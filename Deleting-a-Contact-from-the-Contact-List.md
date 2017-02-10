@@ -113,7 +113,7 @@ case 'CONTACT_DELETE':
 ...
 ```
 
-Save, run `npm start` and try adding contacts then deleting them.
+Save, run `yarn start` and try adding contacts then deleting them.
 
 Now, we've run into one bit of a problem. Whenever we try to add a new contact, the previous one
 is still filled in, as though we haven't changed anything at all! This is because we're not cleaning
@@ -138,7 +138,12 @@ This is one of the advantages and Achilles' heels of Redux: you can call the sam
 various reducers, but you have to be careful because using the same action names for different
 outcomes can make your app go awry.
 
-Try running `npm start` and inserting more contacts. You'll see that the form is now reset
+Try running `yarn start` and inserting more contacts. You'll see that the form is now reset
 everytime.
+
+```bash
+git add .
+git commit -m "Add feature to delete contacts"
+```
 
 **Next step:** [Editing Contacts](/jp7internet/react-apz/wiki/Editing-Contacts)

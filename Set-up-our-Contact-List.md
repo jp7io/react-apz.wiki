@@ -143,6 +143,13 @@ export default App;
 
 Since our `contactList` is still empty, this component won't show anything.
 
+Commit the changes, then head to the next step.
+
+```bash
+git add .
+git commit -m "Create ContactList component"
+```
+
 **Next step:** [Set up our routes and Contact Form](/jp7internet/react-apz/wiki/Set-up-our-routes-and-Contact-Form)
 
 ##### Tidbit

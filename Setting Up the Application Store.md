@@ -73,4 +73,11 @@ structure that we have defined at the beginning of the guide. That's because the
 by `combineReducers` returns an object like the one we supplied to it, and the values of the keys
 are the pieces of state returned by each of the reducers we have created separately.
 
+Commit the changes and head to the next step.
+
+```bash
+git add .
+git commit -m "Create application store and wire it up to the app"
+```
+
 **Next step:** [Set up our Contact List](/jp7internet/react-apz/wiki/Set-up-our-Contact-List)

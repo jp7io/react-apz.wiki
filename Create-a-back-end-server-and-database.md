@@ -4,10 +4,10 @@ to set up a server and [MongoDB](https://www.mongodb.com/) as the database engin
 
 ## Create an HTTP server with Express
 
-Firstly, install `express` and `bodyParser` via `npm`.
+Firstly, install `express` and `bodyParser` via `yarn`.
 
 ```bash
-npm i -S express body-parser
+yarn add express body-parser
 nano server.js
 ```
 
@@ -69,10 +69,10 @@ switched to db contacts
 ```
 
 Exit the console, then install the
-Node.js MongoDB client to your app via `npm`.
+Node.js MongoDB client to your app via `yarn`.
 
 ```bash
-npm i -S mongodb
+yarn add mongodb
 ```
 
 ## Configuring `.env` to your app
@@ -81,13 +81,13 @@ Now that we're on the database configuration step, we need a way to safely store
 keys between environments (dev, staging, production) while also keeping those out of source control,
 as dictates the [Twelve-Factor App tenets](https://12factor.net/).
 
-To use `.env` in Node.js, we need to install the `dotenv` library via `npm`.
+To use `.env` in Node.js, we need to install the `dotenv` library via `yarn`.
 
 ```bash
-npm i -D dotenv
+yarn add -D dotenv
 ```
 
-`-D` is shorthand for `--save-dev`, and the reason we're installing this as a dev dependency is
+`-D` is shorthand for `--dev`, and the reason we're installing this as a dev dependency is
 that we're going to deploy our app to [Heroku](https://www.heroku.com/home) and it doesn't need
 a `.env` file at all to work.
 
@@ -131,8 +131,14 @@ It's imperative that `.env` does **NOT** get checked in to source control. To ig
 add it to your `.gitignore` file.
 
 ```bash
-echo ".env" >> .gitignore
+echo ".env*" >> .gitignore
 ```
+
+Note that we have added an asterisk to the end of `.env`. This is because we might want to
+keep track of multiple environments (testing, staging, production) and none of those should
+be committed to source control. This way, we can create different `.env` files, such as
+`.env.testing`, `.env.staging`, `.env.production` without running the risk of accidentally
+adding it to the repo.
 
 It's also good practice to commit to source control a `.env.example` file containing all of the
 keys needed for the app, sans their values. This way, other developers in your team or contributors
@@ -142,6 +148,25 @@ always keep `.env.example` updated whenever you add a new env variable to `.env`
 ```bash
 echo "MONGODB_URI=" >> .env.example
 ```
+
+Because we have added all sorts of `.env` files to the ignore list, `.env.example` will be ignored
+by Git as well. To add an exception to `.gitignore`, we list the filename with an exclamation
+mark (`!`) prepending it (e.g. `!.env.example`). But we can't append it via command line like
+we were doing, because terminals interpret anything with a leading `!` as an event and simply
+echoing to the terminal's `stdout` will fail. So let's do it the hard way: open a text editor
+and add it manually.
+
+```bash
+nano .gitignore
+```
+
+```
+...
+.env*
+!.env.example
+```
+
+Git should be seeing your `.env.example` file now.
 
 ## Set up the database connection on the Express server
 
@@ -161,7 +186,7 @@ nano server.js
 ```javascript
 const express = require('express');
 const bodyParser = require('body-parser');
-const { MongoClient, ObjectID } = require('mongodb');
+const { MongoClient } = require('mongodb');
 ...
 app.use(bodyParser.json());
 
@@ -214,6 +239,8 @@ nano server.js
 ```
 
 ```javascript
+...
+const { MongoClient, ObjectID } = require('mongodb');
 ...
 var db; // We will declare the database connection variable outside of the callback so that the server gets global access to it
 const COLLECTION = "contacts";
@@ -350,6 +377,11 @@ $ curl http://localhost:8080/contacts
 []
 ```
 
-Our back-end API is fully tested and ready to go.
+Our back-end API is fully tested and ready to go. Commit your changes and head to the next step.
+
+```bash
+git add .
+git commit -m "Create back-end server and configure MongoDB database"
+```
 
 **Next step:** [Integrate the back-end server to the React app](/jp7internet/react-apz/wiki/Integrate-the-back-end-server-to-the-React-app)
