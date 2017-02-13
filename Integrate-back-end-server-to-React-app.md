@@ -302,84 +302,6 @@ export const contactsReducer = (state = initialState, action) => {
 
 Refresh the app and test it to see if the changes reflect to the database.
 
-Well, it seems that, when we update a record, it doesn't reflect immediately to the user, but,
-when we refresh the page, we see the updates correctly. This is because `react-router` does not
-actually refresh the page, it just pushes state to the browser history and changes the component
-rendered to the screen by matching against the URI. This means that, after every dispatch call,
-we need to add a `dispatch(contactFetch())` line to every other action callbacks to update the
-Redux store with the new data. This, in turn, will force `ContactList` to re-render and show the
-correct information.
-
-Our `src/actions/index.js` should look like this:
-
-```javascript
-export const contactFormUpdate = ({ prop, value }) => ({
-  type: 'CONTACT_FORM_UPDATE',
-  payload: {
-    prop,
-    value
-  }
-});
-
-export const contactFetch = () => dispatch => {
-  fetch(`/contacts`)
-      .then(response => response.json())
-      .then(json =>
-          dispatch({
-            type: 'CONTACT_FETCH',
-            contacts: json
-          }));
-};
-
-export const contactAdd = contact => dispatch => {
-  fetch(`/contacts`, {
-    method: "POST",
-    headers: {
-      'Content-Type': 'application/json'
-    },
-    body: JSON.stringify(contact)
-  })
-      .then(response => response.json())
-      .then(() => {
-        dispatch({
-          type: 'CONTACT_ADD',
-          contact
-        });
-        dispatch(contactFetch());
-      });
-};
-
-export const contactEdit = contact => dispatch => {
-  fetch(`/contacts/${contact.id}`, {
-    method: "PUT",
-    headers: {
-      'Content-Type': 'application/json'
-    },
-    body: JSON.stringify(contact)
-  })
-      .then(() => {
-        dispatch({
-          type: 'CONTACT_EDIT',
-          contact
-        });
-        dispatch(contactFetch());
-      });
-};
-
-export const contactDelete = id => dispatch => {
-  fetch(`/contacts/${id}`, {
-    method: "DELETE"
-  })
-      .then(() => {
-        dispatch({
-          type: 'CONTACT_DELETE',
-          id
-        });
-        dispatch(contactFetch());
-      });
-};
-```
-
 Also, we don't need `uuid` anymore, so you can uninstall it at will.
 
 ## Refactoring `ContactList`
@@ -393,27 +315,28 @@ nano src/containers/ContactList.js
 
 ```javascript
 ...
-<ul>
+<tbody>
 {
   this.props.contactList.map(({ id, name, phone, email }, index) => (
-    <li key={index}>
-      {name} - {phone} - {email} - 
-      <Link
-        to={`/edit/${id}`}
-        className="btn btn-primary"
-      >
-        Edit
-      </Link> - 
-      <Button
-        buttonType="btn-danger"
-        onClick={() => this.props.onClickDelete(id)}
-      >
-        Delete
-      </Button>
-    </li>
+    <tr key={index}>
+      <td>{name}</td>
+      <td>{phone}</td>
+      <td>{email}</td>
+      <td>
+        <Link to={`/edit/${id}`} className="btn btn-primary">Edit</Link>
+      </td>
+      <td>
+        <Button
+          buttonType="btn-danger"
+          onClick={() => this.props.onClickDelete(id)}
+        >
+          Delete
+        </Button>
+      </td>
+    </tr>
   ))
 }
-</ul>
+</tbody>
 ...
 ```
 
@@ -435,7 +358,7 @@ export const contactFetchById = id => dispatch => {
     .then(response => response.json())
     .then(json => {
       Object.keys(json).forEach(key =>
-        dispatch(contactFormUpdate({ prop: key, value: json[key] }));
+        dispatch(contactFormUpdate({ prop: key, value: json[key] }))
       );
     });
 };

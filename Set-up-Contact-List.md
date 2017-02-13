@@ -89,13 +89,26 @@ class ContactList extends Component {
     return (
       <div>
         <h1>Contacts</h1>
-        <ul>
-          {
-            this.props.contactList.map(({ name, phone, email }) => (
-                <li>{name} - {phone} - {email}</li>
-            ))
-          }
-        </ul>
+        <table className="table table-striped table-responsive">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Phone</th>
+              <th>Email</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              this.props.contactList.map(({ name, phone, email }) => (
+                  <tr>
+                    <td>{name}</td>
+                    <td>{phone}</td>
+                    <td>{email}</td>
+                  </tr>
+              ))
+            }
+          </tbody>
+        </table>
       </div>
     );
   }

@@ -51,16 +51,28 @@ nano src/containers/ContactList.js
 ...
 import Button from '../components/Button';
 ...
-<ul>
+    <th>&nbsp;</th>
+  </tr>
+</thead>
+<tbody>
   {
     this.props.contactList.map(({ name, phone, email }, index) => (
-      <li key={index}>
-        {name} - {phone} - {email} -
-        <Button buttonType="btn-danger" onClick={() => this.props.onClickDelete(index)}>Delete</Button>
-      </li>
+        <tr key={index}>
+          <td>{name}</td>
+          <td>{phone}</td>
+          <td>{email}</td>
+          <td>
+            <Button
+              buttonType="btn-danger"
+              onClick={() => this.props.onClickDelete(index)}
+            >
+              Delete
+            </Button>
+          </td>
+        </tr>
     ))
   }
-</ul>
+</tbody>
 ...
 ```
 

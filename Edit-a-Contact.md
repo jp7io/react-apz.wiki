@@ -255,18 +255,26 @@ nano src/containers/ContactList.js
 
 ```javascript
 ...
+    <th colSpan={2}>&nbsp;</th>
+  </tr>
+</thead>
+...
 {
   this.props.contactList.map(({ id, name, phone, email }, index) => (
-    <li key={index}>
-      {name} - {phone} - {email} - 
-      <Link to={`/edit/${id}`} className="btn btn-primary">Edit</Link> - 
-      <Button
-        buttonType="btn-danger"
-        onClick={() => this.props.onClickDelete(index)}
-      >
-        Delete
-      </Button>
-    </li>
+    <tr key={index}>
+      ...
+      <td>
+        <Link to={`/edit/${id}`} className="btn btn-primary">Edit</Link>
+      </td>
+      <td>
+        <Button
+          buttonType="btn-danger"
+          onClick={() => this.props.onClickDelete(index)}
+        >
+          Delete
+        </Button>
+      </td>
+    </tr>
   ))
 }
 ...

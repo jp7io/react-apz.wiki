@@ -68,37 +68,14 @@ nano src/containers/ContactList.js
 ```
 
 ```javascript
-import React, { Component } from 'react';
+...
 import { Link, withRouter } from 'react-router-dom';
-import { connect } from 'react-redux';
-
-class ContactList extends Component {
-  render() {
-    return (
-        <div>
+...
           <h1>Contacts</h1>
           <Link to="/new">
             Create new Contact
           </Link>
-          <ul>
-            {
-              this.props.contactList.map(({ name, phone, email }) => (
-                  <li>{name} - {phone} - {email}</li>
-              ))
-            }
-          </ul>
-        </div>
-    );
-  }
-}
-
-const mapStateToProps = state => ({
-  ...state.contacts
-});
-
-const mapDispatchToProps = dispatch => ({});
-
-export default connect(mapStateToProps, mapDispatchToProps)(withRouter(ContactList));
+...
 ```
 
 If we click the link we created, our component will vanish. That's because we instructed the
@@ -488,12 +465,21 @@ class App extends Component {
   render() {
     return (
       <Router>
-        <div style={{ margin: 20 }}>
-          <h2>Contacts Manager</h2>
-          <div className="container">
-            <Route exact path="/" component={ContactList} />
-            <Route path="/new" component={ContactForm} />
-          </div>
+        <div>
+          <nav className="navbar navbar-default">
+            <div className="container-fluid">
+              <div className="navbar-header">
+                <Link className="navbar-brand" to="/">React Apz</Link>
+              </div>
+            </div>
+          </nav>
+          <section className="container-fluid">
+            <h2>Contacts Manager</h2>
+            <div className="container">
+              <Route exact path="/" component={ContactList} />
+              <Route path="/new" component={ContactForm} />
+            </div>
+          </section>
         </div>
       </Router>
     );
