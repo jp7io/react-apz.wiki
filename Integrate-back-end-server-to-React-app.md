@@ -377,7 +377,7 @@ nano src/containers/ContactEdit.js
 import { contactFormUpdate, contactEdit, contactFetchById } from '../actions';
 ...
 componentWillMount() {
-  const { contactId } = this.props.params;  
+  const { contactId } = this.props.match.params;  
   this.props.onLoad(contactId);
 }
 ...
