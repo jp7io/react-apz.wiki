@@ -79,9 +79,6 @@ export const contactsReducer = (state = initialState, action) => {
 }
 ```
 
-Note that the the initial states for both reducers coincide with the structure shown at the beginning
-of the page.
-
 #### Combining our reducers
 
 In the beginning of the guide, we said the application would have a global state, yet we have
