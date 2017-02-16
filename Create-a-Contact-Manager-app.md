@@ -15,11 +15,6 @@ The app state will look more or less like this:
   contacts: {
     contactList: [],
     loading: false
-  },
-  contactForm: {
-    name: '',
-    phone: '',
-    email: ''
   }
 }
 ```
@@ -28,10 +23,11 @@ The app state will look more or less like this:
 Since we're using Redux to manage app state, we will only have one 'global' state, shared by
 the components connected to Redux.
 
-To use Redux in our app, we will need 2 libraries for starters: `redux` and `react-redux`.
+To use Redux in our app, we will need 3 libraries for starters: `redux`, `react-redux` and `redux-form` 
+to handle form state.
 
 ```bash
-yarn add redux react-redux
+yarn add redux react-redux redux-form
 ```
 
 #### Reducers
@@ -54,9 +50,10 @@ All actions in the application must have unique names, even though there's more 
 ```
 
 In our app, we will have 2 reducers: one that will manage the `contacts` piece of state,
-called `contactsReducer`, and one for `contactForm`, called `contactFormReducer`.
+called `contactsReducer`, and another that's already supplied by `redux-form` that creates the
+`form` piece of state for us so we don't need to implement it.
 
-#### Creating our reducers
+#### Creating our reducer
 
 ```bash
 mkdir src/reducers
@@ -75,27 +72,6 @@ const initialState = {
 }
 
 export const contactsReducer = (state = initialState, action) => {
-  switch (action.type) {
-    default:
-      return state;
-  }
-}
-```
-
-We're going to do the same for `contactFormReducer`.
-
-```bash
-nano src/reducers/contactFormReducer.js
-```
-
-```javascript
-const initialState = {
-  name: '',
-  phone: '',
-  email: ''
-}
-
-export const contactFormReducer = (state = initialState, action) => {
   switch (action.type) {
     default:
       return state;
@@ -123,12 +99,12 @@ nano src/reducers/index.js
 
 ```javascript
 import { combineReducers } from 'redux';
-import { contactFormReducer } from './contactFormReducer';
+import { reducer as formReducer } from 'redux-form';
 import { contactsReducer } from './contactsReducer';
 
 export default combineReducers({
   contacts: contactsReducer,
-  contactForm: contactFormReducer
+  form: formReducer
 });
 ```
 
