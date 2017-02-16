@@ -1,4 +1,4 @@
-Now that we have learned how to create a new contact through the `ContactForm` component,
+Now that we have learned how to create a new contact through the `ContactCreate` component,
 we now need to learn how to delete it prior to editing it.
 
 This step is pretty straightforward and will not require creating new routes.
@@ -126,32 +126,6 @@ case 'CONTACT_DELETE':
 ```
 
 Save, run `yarn start` and try adding contacts then deleting them.
-
-Now, we've run into one bit of a problem. Whenever we try to add a new contact, the previous one
-is still filled in, as though we haven't changed anything at all! This is because we're not cleaning
-the form state up after we're inserting the new contact. For that, we just need to add a case
-for the action `CONTACT_ADD` that resets the form whenever it's called.
-
-```bash
-nano src/reducers/contactFormReducer.js
-```
-
-```javascript
-...
-case 'CONTACT_ADD':
-  return {
-    ...state,
-    ...initialState
-  };
-...
-```
-
-This is one of the advantages and Achilles' heels of Redux: you can call the same action in
-various reducers, but you have to be careful because using the same action names for different
-outcomes can make your app go awry.
-
-Try running `yarn start` and inserting more contacts. You'll see that the form is now reset
-everytime.
 
 ```bash
 git add .

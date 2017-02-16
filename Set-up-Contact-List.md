@@ -99,8 +99,8 @@ class ContactList extends Component {
           </thead>
           <tbody>
             {
-              this.props.contactList.map(({ name, phone, email }) => (
-                  <tr>
+              this.props.contactList.map(({ name, phone, email }, index) => (
+                  <tr key={index}>
                     <td>{name}</td>
                     <td>{phone}</td>
                     <td>{email}</td>
@@ -123,7 +123,11 @@ const mapDispatchToProps = dispatch => ({});
 export default connect(mapStateToProps, mapDispatchToProps)(ContactList);
 ```
 
-Now let's render it in our `App` component.
+When we're iterating over an array and we render multiple components as a result of that loop,
+we need to include a `key` prop to the highest-order component being returned so React can keep
+track of each component being rendered. Not including the `key` prop will raise an error.
+
+Now let's render `ContactList` in our `App` component.
 
 ```bash
 nano src/App.js
@@ -163,7 +167,7 @@ git add .
 git commit -m "Create ContactList component"
 ```
 
-**Next step:** [Set up routes and Contact Form](/jp7internet/react-apz/wiki/Set-up-routes-and-Contact-Form)
+**Next step:** [Add Bootstrap](/jp7internet/react-apz/wiki/Add-Bootstrap)
 
 ##### Tidbit
 `{ ...var }` is *object spreading* notation from ES7 that means "associate all keys and values

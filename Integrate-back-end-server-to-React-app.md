@@ -253,29 +253,23 @@ nano src/reducers/contactsReducer.js
 
 ```javascript
 const initialState = {
-  contactList: [],
-  loading: false
+  contactList: []
 };
 
 const findContactIndex = (state, id) => state.contactList.findIndex(c => c.id === id);
 
 export const contactsReducer = (state = initialState, action) => {
   switch (action.type) {
+    case 'CONTACT_FETCH':
+    return {
+        ...state,
+      contactList: action.contacts
+    };
     case 'CONTACT_ADD':
       return {
         ...state,
         contactList: state.contactList.concat(action.contact)
-      };
-    case 'CONTACT_DELETE': {
-      const index = findContactIndex(state, action.id);
-      return {
-        ...state,
-        contactList: [
-          ...state.contactList.slice(0, index),
-          ...state.contactList.slice(index + 1)
-        ]
-      };
-    }
+      }
     case 'CONTACT_EDIT': {
       const index = findContactIndex(state, action.contact.id);
       return {
@@ -287,11 +281,16 @@ export const contactsReducer = (state = initialState, action) => {
         ]
       };
     }
-    case 'CONTACT_FETCH':
+    case 'CONTACT_DELETE': {
+      const index = findContactIndex(state, action.id);
       return {
         ...state,
-        contactList: action.contacts
+        contactList: [
+          ...state.contactList.slice(0, index),
+          ...state.contactList.slice(index + 1)
+        ]
       };
+    }
     default:
       return state;
   }
@@ -336,37 +335,19 @@ nano src/containers/ContactList.js
 }
 </tbody>
 ...
+const mapDispatchToProps = dispatch => ({
+  onClickDelete: id => dispatch(contactDelete(id)),
+  onLoad: () => dispatch(contactFetch())
+});
+...
 ```
 
 ## Refactoring `ContactEdit`
 
 Now that we have an actual database to fetch data from, instead of loading up the entire list
 of contacts to `ContactEdit`'s state and looking for the desired contact on that list, we will
-fetch the contact directly from the database. For that, we'll create a new function that will
-automatically update the form state once the contact has been fetched.
-
-```bash
-nano src/actions/index.js
-```
-
-```javascript
-...
-export const contactFetchById = id => dispatch => {
-  fetch(`/contacts/${id}`)
-    .then(response => response.json())
-    .then(json => {
-      Object.keys(json).forEach(key =>
-        dispatch(contactFormUpdate({ prop: key, value: json[key] }))
-      );
-    });
-};
-...
-```
-
-Note that we haven't actually created a new action, instead we're dispatching an already
-created action that just updates the form state.
-
-Now, let's update the `ContactEdit` component to reflect these changes.
+fetch the contact directly from the database. For that, we'll fetch the contact directly on `ContactEdit`
+and add it to its component state (without Redux), while removing `mapStateToProps` altogether.
 
 ```bash
 nano src/containers/ContactEdit.js
@@ -374,23 +355,30 @@ nano src/containers/ContactEdit.js
 
 ```javascript
 ...
-import { contactFormUpdate, contactEdit, contactFetchById } from '../actions';
-...
 componentWillMount() {
-  const { contactId } = this.props.match.params;  
-  this.props.onLoad(contactId);
+  const { contactId } = this.props.match.params;
+
+  fetch(`/contacts/${contactId}`)
+    .then(response => response.json())
+    .then(contact => this.setState({ contact }));
 }
 ...
-const mapStateToProps = state => ({
-    ...state.contactForm
-});
+export default connect(null, mapDispatchToProps)(withRouter(ContactEdit));
+```
 
-const mapDispatchToProps = dispatch => ({
-  onLoad: id => dispatch(contactFetchById(id)),
-  onChange: ({ prop, value }) => dispatch(contactFormUpdate({ prop, value })),
-  onSubmit: contact => dispatch(contactEdit(contact))
-});
+In `ContactForm`, we need to enable state reloading, otherwise it won't load the initial values provided to
+it when `ContactEdit` re-renders with the fetched contact.
+
+```bash
+nano src/containers/ContactForm
+```
+
+```javascript
 ...
+export default reduxForm({
+  form: 'contact',
+  enableReinitialize: true // This makes the form initialize again when ContactEdit re-renders
+})(ContactForm);
 ```
 
 Refresh the app and test it. You'll see that the changes are kept parallel between the Redux
@@ -401,4 +389,4 @@ git add .
 git commit -m "Integrate app's front-end to back-end"
 ```
 
-**Next step:** [Deploy to Heroku](/jp7internet/react-apz/wiki/Deploy-to-Heroku)
+**Next step:** [Configure Form Validation](/jp7internet/react-apz/wiki/Configure-Form-Validation)
