@@ -5,7 +5,7 @@ It's really easy to perform field-level and form-level validation with `redux-fo
 that returns either an error message or `undefined` and `redux-form` evaluates it for you. Let's put it to practice
 now.
 
-### Creating a `TextField` component
+### Creating a `TextInput` component
 
 As mentioned in earlier lessons, the `Field` component can take into its `component` prop either a string (that
 has to be `input`, `select` or `textarea`) or a React component, be it either a class-based component or a stateless
