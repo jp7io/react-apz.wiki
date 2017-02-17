@@ -81,10 +81,9 @@ export const contactsReducer = (state = initialState, action) => {
 
 #### Combining our reducers
 
-In the beginning of the guide, we said the application would have a global state, yet we have
-created 2 reducers, each with a different piece of state.
+In the beginning of the guide, we said the application would have a global state, yet we have 2 reducers (`contactsReducer` and a `formReducer` we'll import from `redux-form`), each with a different piece of state.
 
-In order to create one state out of the 2 reducers we have created, we'll need to combine the
+In order to create one state out of these 2 reducers, we'll need to combine the
 reducers using a function from the `redux` library called `combineReducers`.
 
 `combineReducers` will return an object containing the states returned by the reducers passed
